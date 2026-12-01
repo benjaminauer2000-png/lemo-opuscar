@@ -1,6 +1,7 @@
 # Score + foley + mix for the AUER power-unit film. Reads events.json (window.EV from the page) and the timeline grid.
 # usage (from the library root): .venv/bin/python films/auer-aggregat/mix.py   → out/mix.wav, out/stems/*.wav
-# Score: 100 BPM, 4/4, bar = 2.4 s; A minor → C major. Tuned mallets, round bass, dry kick and small percussion (STYLE.md §7).
+# Score v3: 120 BPM, 4/4, bar = 2.0 s, one steady pulse from the first bar to the card (customer: v2 felt irregular).
+# Tuned mallets, round bass, dry kick and small percussion (STYLE.md §7); the two near-silences are two-beat stops on the grid.
 import sys, json, pathlib
 import numpy as np, soundfile as sf
 HERE = pathlib.Path(__file__).resolve().parent
@@ -11,66 +12,67 @@ from core.audio.sfx import SR, add, limit, compress, noise, bp, lp, hp, t_, env_
 
 S.seed(7); np.random.seed(7)
 EVJ = json.loads((HERE / 'events.json').read_text()); DUR = EVJ['dur']; EV = EVJ['ev']
-BEAT = .6; BAR = 2.4
+BEAT = .5; BAR = 2.0
 b = lambda bar, beat=0: round(bar * BAR + beat * BEAT, 3)
 N = int((DUR + .5) * SR)
 
 # ---------- score ----------
-CH = {   # chord tones per bar function (low → high)
-  'Am': ['A2', 'E3', 'A3', 'C4', 'E4', 'G4', 'B4', 'C5', 'E5'],
-  'F': ['F2', 'C3', 'F3', 'A3', 'C4', 'E4', 'G4', 'A4', 'C5'],
-  'C': ['C3', 'G3', 'C4', 'E4', 'G4', 'B4', 'C5', 'D5', 'E5'],
-  'G': ['G2', 'D3', 'G3', 'B3', 'D4', 'F#4', 'A4', 'B4', 'D5'],
+CH = {   # chord tones (low → high)
+  'Am': ['A1', 'A2', 'E3', 'A3', 'C4', 'E4', 'A4', 'C5', 'E5'],
+  'F':  ['F1', 'F2', 'C3', 'F3', 'A3', 'C4', 'F4', 'A4', 'C5'],
+  'C':  ['C2', 'C3', 'G3', 'C4', 'E4', 'G4', 'C5', 'E5', 'G5'],
+  'G':  ['G1', 'G2', 'D3', 'G3', 'B3', 'D4', 'G4', 'B4', 'D5'],
 }
 PROG = ['Am', 'F', 'C', 'G']
 ev = []
-def chord_of(bar): return CH[PROG[bar % 4]]
-def mar8(bar, vel=.5, pat=(3, 5, 4, 6, 5, 7, 6, 4)):   # marimba 8ths arpeggio
+chord_of = lambda bar: CH[PROG[int(bar) % 4]]
+STOPS = [(b(3, 2), b(4)), (b(14, 2), b(15))]          # two-beat stops before the explode and before the pump sizes
+CARD = b(21, 3); END = DUR
+def stopped(t): return any(a - 1e-6 <= t < z - 1e-6 for a, z in STOPS) or t >= CARD
+def put(t, *x):
+  if not stopped(t): ev.append((t,) + x)
+def putd(**d):
+  if not stopped(d['t']): ev.append(d)
+def mar16(bar, vel, pat=(3, 5, 6, 5, 4, 6, 7, 6)):    # marimba ostinato in 8ths, same figure every bar
   c = chord_of(bar)
-  for i, k in enumerate(pat): ev.append((b(bar, i * .5), 'marimba', c[k], .5, vel * (1.08 if i % 2 == 0 else .9), -.25 + .07 * i))
-def bass(bar, vel=.7, beats=(0, 1.5, 2.5)):
-  r = chord_of(bar)[0]
-  for k in beats: ev.append((b(bar, k), 'jazz_bass', r, .55, vel, 0))
-def kick(bar, beats=(0, 2), vel=.75):
-  for k in beats: ev.append((b(bar, k), 'bass_drum', None, None, vel, 0))
-def claves(bar, vel=.45):
-  for k in (1, 3): ev.append((b(bar, k), 'claves', None, None, vel, .35))
-def hat(bar, vel=.28, var='closed', step=.5):
-  for i in range(int(4 / step)): ev.append(dict(t=b(bar, i * step), inst='hihat', pitch=var, vel=vel * (1 if i % 2 == 0 else .7), pan=.3))
+  for i, k in enumerate(pat): put(b(bar, i * .5), 'marimba', c[k], .35, vel * (1.06 if i % 2 == 0 else .88), -.25 + .06 * i)
+def bass8(bar, vel=.7):                                # round bass, straight 8ths on the root, octave on the off-beat of 4
+  c = chord_of(bar)
+  for i in range(8): put(b(bar, i * .5), 'jazz_bass', c[1] if i != 7 else c[3], .42, vel * (1 if i % 2 == 0 else .8), 0)
+def kick4(bar, vel=.72):
+  for k in range(4): put(b(bar, k), 'bass_drum', None, None, vel, 0)
+def hat8(bar, vel=.26):
+  for i in range(8): putd(t=b(bar, i * .5), inst='hihat', pitch='closed', vel=vel * (1 if i % 2 else .55), pan=.3)
+def clap(bar, vel=.4):
+  for k in (1, 3): put(b(bar, k), 'claves', None, None, vel, .35)
+def pad(bar, vel=.24, n=(3, 4, 5)):
+  c = chord_of(bar)
+  for j in n: putd(t=b(bar), inst='vibraphone_bowed', pitch=c[j], dur=BAR - .05, vel=vel, pan=-.2 + .2 * (j - 3), attack=.25)
 
-# 1 · the pump alone (bars 0–1): single vibraphone notes, a low bowed pad
-for t, p, v in [(.3, 'E5', .45), (1.5, 'C5', .4), (2.7, 'A4', .42), (3.6, 'B4', .35), (4.2, 'E5', .3)]: ev.append((t, 'vibraphone', p, 2.2, v, .15))
-ev.append(dict(t=0.0, inst='vibraphone_bowed', pitch='A3', dur=4.6, vel=.35, pan=-.1, attack=.8))
-# 2 · assembly (bars 2–3): the pulse enters
-for bar in (2, 3): mar8(bar, .45); bass(bar, .65); kick(bar)
-# 3 · silence 1 (bar 4): a held bowed chord that thins out to room tone by beat 3
-for p in ('C4', 'E4', 'A4'): ev.append(dict(t=b(4), inst='vibraphone_bowed', pitch=p, dur=1.6, vel=.32, pan=0, attack=.05))
-# 4 · the explode (bars 5–7): full groove
-for bar in (5, 6, 7): mar8(bar, .55); bass(bar, .72); kick(bar); claves(bar); hat(bar)
-# 5 · inside, the oil (bars 8–12.75): airy, sustained; pedal hats, one soft kick a bar
-for bar in range(8, 13):
-  c = chord_of(bar)
-  for p in c[3:6]: ev.append(dict(t=b(bar), inst='vibraphone_bowed', pitch=p, dur=BAR - (.7 if bar == 12 else .1), vel=.3, pan=0, attack=.4))
-  ev.append((b(bar), 'jazz_bass', c[0], BAR * .8 if bar < 12 else 1.2, .55, 0))
-  if bar < 12: kick(bar, (0,), .5); hat(bar, .16, 'pedal', 1)
-  ev.append((b(bar, 2), 'vibraphone', c[7], 1.6, .32, .3))
-# 6 · pump displacements (bars 13–14): a rising marimba + glockenspiel step on each size
-SIZE_NOTES = ['A4', 'C5', 'E5', 'G5', 'A5']
-for bar in (13, 14): bass(bar, .75, (0, 1, 2, 3)); kick(bar, (0, 1, 2, 3), .62); hat(bar, .22)
-for i, t in enumerate([b(13, 1), b(13, 2), b(13, 3), b(14, 0), b(14, 1)]):
-  ev.append((t, 'marimba', SIZE_NOTES[i], .6, .7, -.1)); ev.append((t, 'glockenspiel', SIZE_NOTES[i][0] + str(int(SIZE_NOTES[i][1]) + 1), .8, .38, .3))
-ev.append((b(14, 3), 'marimba', 'E5', .6, .55, 0))
-# 7 · closing (bars 15–17.75): four on the floor; the landing on bar 16
-for bar in (15, 16, 17):
-  mar8(bar, .55); bass(bar, .74, (0, 1, 1.5, 2.5, 3)); kick(bar, (0, 1, 2, 3), .7); claves(bar, .4); hat(bar, .25)
-ev.append(dict(t=b(16), inst='vibraphone_hard', pitch='C5', dur=2.0, vel=.5, pan=-.2))
-ev.append(dict(t=b(16), inst='vibraphone_hard', pitch='G5', dur=2.0, vel=.45, pan=.2))
-# 8 · card (bar 17.75 → end): C major, bowed vibes C–E–G, marimba roll, glockenspiel answers
-K = b(17, 3)
-for i, p in enumerate(['C4', 'E4', 'G4', 'C5']): ev.append(dict(t=K + i * .03, inst='vibraphone_bowed', pitch=p, dur=4.6, vel=.36, pan=-.3 + .2 * i, attack=.3))
-for i in range(12): ev.append((K + i * .075, 'marimba', ['C4', 'G4', 'C5', 'E5'][i % 4], .4, .35 + .02 * i, -.2 + .04 * (i % 4)))
-ev.append((K, 'jazz_bass', 'C2', 3.0, .7, 0)); ev.append((K, 'bass_drum', None, None, .55, 0))
-for t, p in [(K + 1.2, 'G6'), (K + 1.8, 'E6'), (K + 2.4, 'C7')]: ev.append((t, 'glockenspiel', p, 1.5, .3, .35))
+# intro (bar 0 – 1.5): the pump alone. Pulse already there: soft kick + bass, vibraphone motif
+for bar in (0, 1):
+  kick4(bar, .5); bass8(bar, .5); pad(bar, .2)
+for t, p in [(0.2, 'E5'), (1.0, 'C5'), (2.0, 'A4'), (2.5, 'B4'), (3.0, 'C5')]: put(t, 'vibraphone', p, 1.2, .38, .15)
+# assembly + title + explode (bar 2 – 6): full groove
+for bar in range(2, 7):
+  kick4(bar); bass8(bar); hat8(bar); mar16(bar, .46)
+  if bar >= 4: clap(bar)
+# inside, the oil (bar 7 – 14.5): same pulse, lighter top: bowed pad instead of the clap
+for bar in range(7, 15):
+  kick4(bar, .64); bass8(bar, .62); hat8(bar, .2); pad(bar, .22); mar16(bar, .3)
+# the pump sizes (bar 15 – 16): groove + one glockenspiel note per size, rising
+for bar in (15, 16):
+  kick4(bar); bass8(bar); hat8(bar); clap(bar); mar16(bar, .42)
+for i, n in enumerate(['A5', 'C6', 'E6', 'G6', 'A6']): put(b(15, 1 + i), 'glockenspiel', n, .8, .4, .3)
+# closing, dimensions, tank volumes (bar 17 – 21.5): groove; one glockenspiel note per tank size
+for bar in range(17, 22):
+  kick4(bar, .74); bass8(bar, .72); hat8(bar, .27); clap(bar); mar16(bar, .46)
+for i, n in enumerate(['E5', 'G5', 'A5', 'C6', 'E6', 'G6', 'A6']): put(b(19, 1 + i), 'glockenspiel', n, .8, .4, .3)
+# card (bar 21.75 → end): resolve on C major, ring out
+for i, p in enumerate(['C4', 'E4', 'G4', 'C5']): ev.append(dict(t=CARD + i * .02, inst='vibraphone_bowed', pitch=p, dur=END - CARD, vel=.34, pan=-.3 + .2 * i, attack=.1))
+ev.append((CARD, 'jazz_bass', 'C2', 2.5, .72, 0)); ev.append((CARD, 'bass_drum', None, None, .7, 0))
+for i, p in enumerate(['C5', 'E5', 'G5', 'C6']): ev.append((CARD + i * .25, 'marimba', p, .6, .45, -.2 + .13 * i))
+ev.append((CARD + 1.0, 'glockenspiel', 'C7', 1.6, .3, .35))
 
 music = S.render(ev, dur=DUR + .5)
 music = S.room(music, size=.38, mix=.14)
@@ -117,14 +119,17 @@ for e in EV:
   elif ty == 'seat': add(fol, metal_land(.6), t, .14, pan)
   elif ty == 'close': add(fol, plastic_thud() if e['part'] == 'tank' else motor_thud(), t, .75 if e['part'] == 'tank' else .5, pan)
   elif ty == 'dive': add(fol, whoosh(1.2, 1), t, .3, 0)
-  elif ty == 'flow': add(fol, liquid(1.8), t, .2, -.1)
+  elif ty == 'flow': add(fol, liquid(e.get('d', 1.6)), t, .2, -.1)
   elif ty == 'valve':
     add(fol, click(.8, 1), t, .3, .1)
     if e.get('id') == 'sv': add(fol, hum(.9), t + .02, .12, .1)
+    if e.get('id') in ('dbv', 'nv'): add(fol, ring([3100, 4700, 6900], .3), t, .08, .2)
   elif ty == 'size': add(fol, ring([2400 + 300 * e['i'], 3700, 5200], .4), t, .12, -.1)
+  elif ty == 'tank': add(fol, plastic_thud(.8), t, .22, -.3)
+  elif ty == 'tankBack': add(fol, whoosh(.6, 1), t, .18, -.3)
   elif ty == 'label': add(fol, tick(), t, .06, .5)
   elif ty == 'dim': add(fol, pen(), t, .05, 0)
-  elif ty == 'hush': add(fol, suck(), t - .55, .08, 0)
+  elif ty == 'hush': add(fol, suck(), t + .4, .08, 0)
   elif ty == 'pull': add(fol, whoosh(.9, 1), t, .22, 0)
 # room tone under everything
 rt = lp(brown(DUR + .5), 260) * .006
@@ -134,8 +139,8 @@ fol = np.stack([hp(fol[:, c], 36) for c in (0, 1)], 1)
 # ---------- mix: music ducked in the two hushes; foley on top of the music ----------
 tt = np.arange(N) / SR
 duck = np.ones(N)
-for a, z in [(b(4, 1.5), b(5)), (b(12, 3.2), b(13))]:   # near-silences: music out, room tone only
-  duck *= 1 - np.clip((tt - a) / .25, 0, 1) * np.clip((z - .02 - tt) / .05, 0, 1)
+for a, z in STOPS:   # the two stops: ringing tails cut quickly, room tone only, back on the downbeat
+  duck *= 1 - np.clip((tt - a) / .06, 0, 1) * np.clip((z - .01 - tt) / .02, 0, 1)
 m = np.zeros((N, 2)); m[:len(music)] = music[:N]
 m *= duck[:, None]
 mix = m * .8 + fol * 1.0

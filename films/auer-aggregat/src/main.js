@@ -10,7 +10,7 @@ import { clamp, lerp, seg, ss, eio, eo, track } from '/core/lib.js';
 import { initOverlay, drawOverlay, overlayTexts } from './overlay.js';
 import * as TL from './timeline.js';
 
-const { T, DUR, UP, RET, DOWN, UPDUR, DOWNDUR, GAP, CAM, SIZES, SIZE_T } = TL;
+const { T, DUR, UP, RET, DOWN, UPDUR, DOWNDUR, GAP, CAM, SIZES, SIZE_T, TANKS, TANK_T } = TL;
 const W = 1920, H = 1080;
 const Q = new URLSearchParams(location.search);
 const NOGL = Q.has('nogl');   // readcheck only: skip the WebGL frame, keep the overlay
@@ -43,7 +43,7 @@ scene.environmentIntensity = .34; scene.environmentRotation = new THREE.Euler(0,
 RectAreaLightUniformsLib.init();
 const key = new THREE.DirectionalLight('#fff1e2', 1.6);
 key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
-Object.assign(key.shadow.camera, { left: -650, right: 650, top: 650, bottom: -650, near: 50, far: 2500 });
+Object.assign(key.shadow.camera, { left: -1300, right: 1300, top: 1300, bottom: -1300, near: 50, far: 3500 });
 key.shadow.bias = -.0004; key.shadow.normalBias = .6; key.shadow.radius = 6; key.shadow.blurSamples = 16;
 scene.add(key, key.target);
 const rim = new THREE.RectAreaLight('#dfe9ff', 3.6, 900, 260); scene.add(rim);
@@ -139,6 +139,21 @@ A.pump = anchorAt(G.pump, -60, PUMP.top, -10);
 A.mf = anchorAt(G.mf, -4, 138.5, 40);
 A.motor = anchorAt(G.motor, 100, 129, -6);
 A.tank = anchorAt(G.tank, -200, 180, -50);
+A.DBV = anchorAt(G.rv, 1, 49, 84);     // pressure relief valve cartridge, +z face (STEP part "Druckbegrenzungsventil")
+A.NV = anchorAt(G.rv, 1, 99, 62);      // throttle (needle valve M12x1, catalogue p. 17 "NV")
+// tank volumes: the flange end (x > −60) stays, the far end with the breather (x < −270) moves, the body between stretches
+const TK = { fix: -60, far: -270, x1: -13.84, L0: 335 };
+for (const i of [38, 43]) ORIG[i] = MESH[i].geometry.attributes.position.array.slice();
+const tankX = (x, L) => { const d = TK.L0 - L; if (x >= TK.fix) return x; if (x <= TK.far) return x + d; return TK.fix + (x - TK.fix) * (TK.fix - TK.far - d) / (TK.fix - TK.far); };
+let lastTL = 335;
+function setTankLength(L) {
+  if (Math.abs(L - lastTL) < 1e-3) return; lastTL = L;
+  const a = MESH[38].geometry.attributes.position, o = ORIG[38];
+  for (let k = 0; k < o.length; k += 3) a.array[k] = tankX(o[k], L);
+  a.needsUpdate = true; MESH[38].geometry.computeBoundingSphere(); MESH[38].geometry.computeBoundingBox();
+  MESH[43].position.x = TK.L0 - L;   // breather cap rides with the far end
+  A.tank.position.x = tankX(-200, L);
+}
 A.P = anchorAt(G.mf, 1.2, 138.5, -11.1);
 A.CV = anchorAt(G.cv, 1, 49, -72);
 A.SV = anchorAt(G.coil, 9, 112, -112);
@@ -157,9 +172,17 @@ function oilTube(points) {
 // suction: filter on the tank floor → elbow → pump inlet (rear) → pump → manifold → check valve → P (G 1/4, top) → to the tipper cylinder
 const flowUp = oilTube([[-159, 18, -19], [-159, 40, -19], [-150, 59, -19], [-125, 59, -19], [-100, 59, -12], [-60, 58, -4], [-20, 58, -4], [-4, 52, -20], [1, 49, -42], [1, 80, -30], [1.2, 118, -11.1], [1.2, 138.5, -11.1], [1.2, 260, -11.1]]);
 // lowering: back from the cylinder through P → solenoid valve (SV) and throttle → T → return pipe into the tank
-const flowDown = oilTube([[1.2, 260, -11.1], [1.2, 138.5, -11.1], [1, 110, -28], [1, 91, -52], [1, 91, -80], [-2, 88, -40], [-6, 90, 10], [-13, 90, 39], [-80, 90, 39], [-140, 90, 39], [-142, 50, 39], [-142, 22, 39]]);
+// the throttle (NV, +z side) sits in the return line between the solenoid valve and T (circuit "einfachwirkend", AUER)
+const flowDown = oilTube([[1.2, 260, -11.1], [1.2, 138.5, -11.1], [1, 110, -28], [1, 91, -52], [1, 91, -80], [-2, 88, -40], [-4, 90, 10], [1, 91, 40], [1, 91, 57], [-8, 90, 44], [-13, 90, 39], [-80, 90, 39], [-140, 90, 39], [-142, 50, 39], [-142, 22, 39]]);
 flowDown.material = oilMat2;
-root.add(flowUp, flowDown);
+// pressure relief: branches off behind the pump outlet, through the relief cartridge (+z) and straight back into the tank
+const flowRelief = oilTube([[-20, 58, -4], [-6, 52, 8], [1, 49, 24], [1, 49, 40], [-8, 42, 46], [-30, 37, 46], [-58, 32, 46], [-70, 14, 46]]);
+const oilMat3 = oilMat.clone(); flowRelief.material = oilMat3;
+root.add(flowUp, flowDown, flowRelief);
+// where along the lowering path the oil reaches the throttle
+const NV_U = (() => { const c = flowDown.userData.curve, q = new THREE.Vector3(1, 91, 57); let best = 0, bd = 1e9; for (let i = 0; i <= 400; i++) { const d = c.getPointAt(i / 400).distanceTo(q); if (d < bd) { bd = d; best = i / 400; } } return best; })();
+const glow = (x, y, z) => { const m = new THREE.Mesh(new THREE.SphereGeometry(9, 16, 12), new THREE.MeshBasicMaterial({ color: ACC.clone().multiplyScalar(3), transparent: true, depthTest: false })); m.renderOrder = 11; m.position.set(x, y, z); root.add(m); return m; };
+const dbvGlow = glow(1, 49, 44), nvGlow = glow(1, 91, 57);
 const head = new THREE.Mesh(new THREE.SphereGeometry(6, 16, 12), new THREE.MeshBasicMaterial({ color: ACC.clone().multiplyScalar(4), transparent: true, depthTest: false })); head.renderOrder = 11; root.add(head);
 const cvGlow = new THREE.Mesh(new THREE.SphereGeometry(9, 16, 12), new THREE.MeshBasicMaterial({ color: ACC.clone().multiplyScalar(3), transparent: true, depthTest: false })); cvGlow.renderOrder = 11; cvGlow.position.set(1, 49, -56); root.add(cvGlow);
 
@@ -189,7 +212,7 @@ const floatAmt = t => 1 - seg(t, T.dive - .6, T.dive) + seg(t, T.pull - .2, T.pu
 function layerPos(k, t) {
   const e = layerE(k, t), o = VEC[k], i = inOff(k, t);
   const f = (k in FL) ? e * e * 1.4 * Math.sin(t * 2.2 + FL[k]) * clamp(floatAmt(t)) : 0;
-  return [o[0] * e + i[0] + (k === 'tank' ? GAP.tank * gapE(t) : 0), o[1] * e + i[1] + f, o[2] * e + i[2]];
+  return [o[0] * e + i[0] + (k === 'tank' ? GAP.tank * gapE(t) : k === 'motor' ? GAP.motor * gapE(t) : 0), o[1] * e + i[1] + f, o[2] * e + i[2]];
 }
 function pumpLen(t) {
   if (t < SIZE_T[0] || t > T.pumpBack + .5) return 85;
@@ -198,6 +221,14 @@ function pumpLen(t) {
   if (t >= T.pumpBack) L = lerp(SIZES[4][1], 85, eio(seg(t, T.pumpBack, T.pumpBack + .5)));
   return L;
 }
+function tankLen(t) {
+  if (t < TANK_T[0] || t > T.tankBack + .6) return 335;
+  let L = 335;
+  for (let i = 0; i < TANK_T.length; i++) if (t >= TANK_T[i]) L = lerp(i ? TANKS[i - 1][1] : 335, TANKS[i][1], eo(seg(t, TANK_T[i], TANK_T[i] + .24)));
+  if (t >= T.tankBack) L = lerp(TANKS[6][1], 335, eio(seg(t, T.tankBack, T.tankBack + .6)));
+  return L;
+}
+function tankIdx(t) { let k = -1; for (let i = 0; i < TANK_T.length; i++) if (t >= TANK_T[i]) k = i; return t >= T.tankBack ? -2 : k; }
 function pumpSizeIdx(t) { let k = -1; for (let i = 0; i < SIZE_T.length; i++) if (t >= SIZE_T[i]) k = i; return t >= T.pumpBack ? -2 : k; }
 
 // ---------- camera ----------
@@ -229,8 +260,10 @@ for (const k of Object.keys(UP)) EV.push({ t: UP[k], type: 'launch', part: k, pa
 for (const k of Object.keys(RET)) EV.push({ t: +(RET[k] + .9).toFixed(3), type: 'seat', part: k, pan: clamp(VEC[k][0] / 300 - VEC[k][2] / 300, -1, 1) });
 for (const k of Object.keys(DOWN)) EV.push({ t: +(DOWN[k] + DOWNDUR).toFixed(3), type: 'close', part: k, pan: clamp(VEC[k][0] / 300, -1, 1) });
 for (let i = 0; i < 4; i++) EV.push({ t: +(TL.LBL.layers.t0 + i * TL.LBL.layers.step).toFixed(3), type: 'label', id: 'layer' + i });
-EV.push({ t: T.dive - .35, type: 'dive' }, { t: T.lift, type: 'flow' }, { t: T.hold, type: 'valve', id: 'cv' }, { t: T.lower, type: 'valve', id: 'sv' }, { t: T.lower + .1, type: 'flow' });
-for (const id of ['lift', 'hold', 'lower', 'size']) EV.push({ t: TL.LBL[id][0], type: 'label', id });
+EV.push({ t: T.dive - .35, type: 'dive' }, { t: T.lift, type: 'flow' }, { t: T.relief, type: 'valve', id: 'dbv' }, { t: T.relief + .05, type: 'flow', d: .9 }, { t: T.hold, type: 'valve', id: 'cv' }, { t: T.lower, type: 'valve', id: 'sv' }, { t: T.lower + .1, type: 'flow' }, { t: T.throttle, type: 'valve', id: 'nv' });
+for (const id of ['lift', 'relief', 'hold', 'lower', 'throttle', 'size', 'tank']) EV.push({ t: TL.LBL[id][0], type: 'label', id });
+TANK_T.forEach((t, i) => EV.push({ t, type: 'tank', i }));
+EV.push({ t: T.tankBack, type: 'tankBack' });
 SIZE_T.forEach((t, i) => EV.push({ t, type: 'size', i }));
 EV.push({ t: T.pumpBack, type: 'sizeBack' }, { t: T.pull, type: 'pull' });
 for (const id of ['dimL', 'dimH', 'dimM']) EV.push({ t: TL.LBL[id][0], type: 'dim', id });
@@ -246,28 +279,34 @@ window.render = t => {
   for (const k of Object.keys(G)) { const p = layerPos(k, t); G[k].position.set(...p); }
   // the pump alone at the start: everything else arrives later
   for (const k of Object.keys(IN)) G[k].visible = t > IN[k][0] - .9;
+  setTankLength(tankLen(t));
   const L = 85;   // the pump keeps its real CAD shape across all displacements (customer, 27.11.2026)
   const sizes = SIZE_T.map(s => Math.exp(-Math.max(0, t - s) * 5) * (t >= s ? 1 : 0)).reduce((a, b) => Math.max(a, b), 0);
   M.pumpBody.emissive.copy(ACC); M.pumpBody.emissiveIntensity = .22 * sizes;
   // flow: the manifold and the pump become see-through while the oil runs; the oil draws along its path
   const xr = seg(t, T.dive + .2, T.lift - .1) * (1 - seg(t, T.hush2 - .2, T.hush2 + .3));
   for (const m of fadeMats) { m.opacity = 1 - .72 * xr; m.depthWrite = xr < .05; }
-  const up = seg(t, T.lift, T.lift + 1.6), down = seg(t, T.lower + .1, T.lower + 1.8);
-  const offUp = 1 - seg(t, T.lower + .6, T.lower + 1.6), offAll = 1 - seg(t, T.hush2 - .3, T.hush2 + .2);
-  flowUp.geometry.setDrawRange(0, Math.floor(eio(up) * flowUp.userData.n / 6) * 6);
-  flowDown.geometry.setDrawRange(0, Math.floor(eio(down) * flowDown.userData.n / 6) * 6);
-  flowUp.visible = up > 0 && offUp * offAll > 0; flowDown.visible = down > 0 && offAll > 0;
+  const up = eio(seg(t, T.lift, T.lift + 1.3));
+  // lowering: solenoid valve → throttle on the beat of T.throttle → T → tank
+  const down = t < T.throttle ? NV_U * eio(seg(t, T.lower + .1, T.throttle)) : NV_U + (1 - NV_U) * eio(seg(t, T.throttle + .15, T.throttle + 1.1));
+  const rel = eio(seg(t, T.relief + .05, T.relief + .8));
+  const offUp = 1 - seg(t, T.lower + .5, T.lower + 1.3), offAll = 1 - seg(t, T.hush2 - .3, T.hush2 + .2);
+  const offRel = 1 - seg(t, T.hold - .2, T.hold + .3);
+  flowUp.geometry.setDrawRange(0, Math.floor(up * flowUp.userData.n / 6) * 6);
+  flowDown.geometry.setDrawRange(0, Math.floor(down * flowDown.userData.n / 6) * 6);
+  flowRelief.geometry.setDrawRange(0, Math.floor(rel * flowRelief.userData.n / 6) * 6);
+  flowUp.visible = up > 0 && offUp * offAll > 0; flowDown.visible = down > 0 && offAll > 0; flowRelief.visible = rel > 0 && offRel > 0;
   oilMat.opacity = .95 * offUp * offAll * (t < T.hold ? 1 : .55 + .45 * (.5 + .5 * Math.cos((t - T.hold) * 5)));
-  oilMat2.opacity = .95 * offAll;
-  const hp = up > 0 && up < 1 ? flowUp.userData.curve.getPointAt(eio(up)) : down > 0 && down < 1 ? flowDown.userData.curve.getPointAt(eio(down)) : null;
+  oilMat2.opacity = .95 * offAll; oilMat3.opacity = .95 * offRel;
+  const hp = up > 0 && up < 1 ? flowUp.userData.curve.getPointAt(up) : rel > 0 && rel < 1 ? flowRelief.userData.curve.getPointAt(rel) : down > 0 && down < 1 ? flowDown.userData.curve.getPointAt(down) : null;
   head.visible = !!hp; if (hp) head.position.copy(hp);
-  const cvk = seg(t, T.hold, T.hold + .15) * (1 - seg(t, T.lower - .3, T.lower));
-  cvGlow.visible = cvk > 0; cvGlow.material.opacity = cvk; cvGlow.scale.setScalar(.6 + .4 * cvk);
+  const pulse = (g, a, z) => { const k = seg(t, a, a + .15) * (1 - seg(t, z - .3, z)); g.visible = k > 0; g.material.opacity = k; g.scale.setScalar(.6 + .4 * k); };
+  pulse(cvGlow, T.hold, T.lower); pulse(dbvGlow, T.relief, T.hold); pulse(nvGlow, T.throttle, T.hush2);
   pumpLight.intensity = .5 * (1 - seg(t, T.mfIn, T.mfIn + 1)); pumpLight.position.set(-60, 260, -260); pumpLight.lookAt(-60, 58, 0);
   post.vig.uniforms.fade.value = ss(seg(t, 0, .9));
   setCamera(t);
   if (!NOGL) post.composer.render();
-  drawOverlay(t, camera, { A, W, H, pumpLen: L, sizeIdx: pumpSizeIdx(t), G, AX });
+  drawOverlay(t, camera, { A, W, H, pumpLen: L, sizeIdx: pumpSizeIdx(t), tankL: tankLen(t), tankIdx: tankIdx(t), G, AX });
 };
 window.TEXTS = () => overlayTexts();
 window.DBG = t => ({ cam: camAt(t).map(v => +v.toFixed(1)) });

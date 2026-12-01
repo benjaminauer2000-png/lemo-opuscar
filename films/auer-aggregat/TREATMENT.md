@@ -1,3 +1,5 @@
+> **Stand v3 (01.12.2026):** 120 BPM, 48 s. Schnellerer Schnitt; Ölweg nach AUER-Hydraulikplan mit Druckbegrenzungsventil und Drosselventil; Tankvolumen 4–24 L (Körper wird länger, Längenmaß läuft mit) nach den Maßen; Musik neu mit durchgehendem Puls (zwei Zwei-Schläge-Stopps auf dem Raster); Titel „für mobile Hydrauliksysteme“.
+
 # Treatment: „Das Herz im Tank“: Hydraulikaggregat 12 V, einfachwirkend
 
 > **Stand v2 (27.11.2026), gilt vor dem Text unten:**
