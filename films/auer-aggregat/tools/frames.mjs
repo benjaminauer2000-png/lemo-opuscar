@@ -15,8 +15,11 @@ await Promise.all([...Array(WK)].map(async () => {
   const { browser, page } = await openDemo(dir, { q: Q });
   while (next < todo.length) {
     const f = todo[next++];
-    await page.evaluate(t => window.render(t), f / FPS);
-    const buf = await page.screenshot({ type: 'jpeg', quality: 95 });
+    let buf = null;
+    for (let tries = 0; !buf; tries++) {   // under full CPU load a software-GL screenshot can exceed the default 30 s
+      try { await page.evaluate(t => window.render(t), f / FPS); buf = await page.screenshot({ type: 'jpeg', quality: 95, timeout: 180000 }); }
+      catch (e) { if (tries >= 2) throw e; console.log(`retry frame ${f}: ${String(e.message).split('\n')[0]}`); }
+    }
     fs.writeFileSync(name(f) + '.tmp', buf); fs.renameSync(name(f) + '.tmp', name(f));
     if (++done % 20 === 0) console.log(`${TOTAL - todo.length + done}/${TOTAL}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   }
