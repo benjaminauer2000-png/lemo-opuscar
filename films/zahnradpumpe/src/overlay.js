@@ -96,22 +96,21 @@ export function drawOverlay(t, cam, ctx) {
     const ys = [250, 345, 440, 535, 630, 725];
     order.forEach((i, r) => label(t, { id: 'p-' + items[i].id, t0: LP.t0 + i * LP.step, t1: LP.t1, a: pts[i], lx: 1440, ly: ys[r], idx: String(i + 1).padStart(2, '0'), name: items[i].name }));
   }
-  // 3 · suction and pressure side, with the flow arrows
+  // 3 · suction and pressure port (axial, Q0): names at the ends of the two pipe stubs
   const zin = fade(t, LBL.zones[0], .4) * (1 - fade(t, T.hush2 - .3, .3));
   if (zin > 0) {
-    const s = proj(wp(A.suction)), p = proj(wp(A.pressure)), pi = proj(wp(A.portIn)), po = proj(wp(A.portOut));
-    g.globalAlpha = zin * .9;
-    const XL = s[0] - 470, XR = p[0] + 470;   // texts sit outside the housing, the arrows run into it
-    arrow([XL + 20, pi[1]], [pi[0] - 14, pi[1]], LO, eo(seg(t, LBL.zones[0], LBL.zones[0] + .6)));
-    arrow([po[0] + 14, po[1]], [XR - 20, po[1]], HI, eo(seg(t, LBL.zones[0] + .3, LBL.zones[0] + .9)));
-    g.globalAlpha = zin; g.font = `500 31px ${SANS}`; g.fillStyle = INK;
-    g.textAlign = 'right'; g.fillText('Saugseite', XL, s[1] - 4); g.textAlign = 'left'; g.fillText('Druckseite', XR, p[1] - 4);
+    const pi = proj(wp(A.inEnd)), po = proj(wp(A.outEnd));
+    const L = [pi[0] - 34, pi[1]], R = [po[0] + 34, po[1]];
+    g.globalAlpha = zin; g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(pi[0] - 8, pi[1]); g.lineTo(L[0], L[1]); g.moveTo(po[0] + 8, po[1]); g.lineTo(R[0], R[1]); g.stroke();
+    g.font = `500 31px ${SANS}`; g.fillStyle = INK;
+    g.textAlign = 'right'; g.fillText('Saugseite', L[0] - 10, L[1] - 4); g.textAlign = 'left'; g.fillText('Druckseite', R[0] + 10, R[1] - 4);
     g.font = `400 18px ${MONO}`; g.fillStyle = DIM;
-    g.textAlign = 'right'; g.fillText('vom Tank', XL, s[1] + 26); g.textAlign = 'left'; g.fillText('zum Verbraucher', XR, p[1] + 26);
+    g.textAlign = 'right'; g.fillText('vom Tank', L[0] - 10, L[1] + 26); g.textAlign = 'left'; g.fillText('zum Verbraucher', R[0] + 10, R[1] + 26);
     if (zin > .99) {
       g.font = `500 31px ${SANS}`; const ws = g.measureText('Saugseite').width, wd = g.measureText('Druckseite').width;
-      texts.push({ id: 'zs', text: 'Saugseite vom Tank', x0: XL - ws, y0: s[1] - 34, x1: XL, y1: s[1] + 32 });
-      texts.push({ id: 'zd', text: 'Druckseite zum Verbraucher', x0: XR, y0: p[1] - 34, x1: XR + wd, y1: p[1] + 32 });
+      texts.push({ id: 'zs', text: 'Saugseite vom Tank', x0: L[0] - 10 - ws, y0: L[1] - 34, x1: L[0] - 10, y1: L[1] + 32 });
+      texts.push({ id: 'zd', text: 'Druckseite zum Verbraucher', x0: R[0] + 10, y0: R[1] - 34, x1: R[0] + 10 + wd, y1: R[1] + 32 });
     }
     g.textAlign = 'left';
   }

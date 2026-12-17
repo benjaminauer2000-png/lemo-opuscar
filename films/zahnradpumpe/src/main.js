@@ -62,7 +62,7 @@ const M = {
   hole: new THREE.MeshBasicMaterial({ color: '#0a0b0c' }),
 };
 const FRONT_MATS = [M.coverF, M.bushF, M.rubber, M.bolt];
-for (const m of [...FRONT_MATS, M.body]) m.transparent = true;
+for (const m of [...FRONT_MATS, M.body, M.cover, M.bush, M.hole]) m.transparent = true;
 const mesh = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; };
 const extrude = (shape, depth, z0, m, bevel = .6) => {
   const g = new THREE.ExtrudeGeometry(shape, { depth: depth - 2 * bevel, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 48 });
@@ -118,7 +118,7 @@ function gapShape(k) {   // the oil pocket between tooth k and k+1
   return new THREE.Shape(pts.map(p => new THREE.Vector2(...p)));
 }
 const B0 = 12;   // gear width for 3.2 cm³/rev (schematic)
-const GEAR_C = new THREE.Color('#d4d7db'), GEAR_IN = new THREE.Color('#7d848c');   // darker steel in the axial view, against the light housing
+const GEAR_C = new THREE.Color('#d4d7db'), GEAR_IN = new THREE.Color('#aeb4bb');   // darker steel in the axial view, against the light housing
 const OIL_LO = new THREE.Color('#8fd0ff'), OIL_HI = new THREE.Color('#1f5fd6');
 function makeGear(drive) {
   const grp = new THREE.Group(), spin = new THREE.Group(); grp.add(spin);
@@ -200,7 +200,7 @@ A.gap = anchor(root, 0, 0, 0);    // follows one carried tooth gap (set each fra
 // next to the mesh lie on the bushing face behind the gears, so the teeth cover them where they really are.
 const PH = 5.5;                                   // channel half height
 const boreX = y => Math.max(Math.sqrt(Math.max(0, BORE * BORE - (y - YD) ** 2)), Math.sqrt(Math.max(0, BORE * BORE - (y - YN) ** 2)));
-function channelShape(side) {                     // from the housing edge to the bore edge
+function _channelShape(side) {                     // from the housing edge to the bore edge
   const sh = new THREE.Shape(), n = 12;
   sh.moveTo(side * (HW + .2), -PH); sh.lineTo(side * (HW + .2), PH);
   for (let i = 0; i <= n; i++) { const y = PH - 2 * PH * i / n; sh.lineTo(side * (boreX(y) - .3), y); }
@@ -212,33 +212,37 @@ function chamberShape(side) {                     // between the two bores, next
   for (let i = 0; i <= n; i++) { const y = Y - 2 * Y * i / n; sh.lineTo(side * (boreX(y) - .05), y); }
   sh.lineTo(0, -Y); sh.closePath(); return sh;
 }
-const flowMat = col => new THREE.ShaderMaterial({
+const tubeMat = col => new THREE.ShaderMaterial({
   transparent: true, depthWrite: false,
-  uniforms: { uPhase: { value: 0 }, uA: { value: 0 }, uFill: { value: 0 }, uCol: { value: col.clone() }, uSide: { value: -1 } },
-  vertexShader: 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-  fragmentShader: `varying vec2 vP; uniform float uPhase, uA, uFill, uSide; uniform vec3 uCol;
+  uniforms: { uPhase: { value: 0 }, uA: { value: 0 }, uFill: { value: 0 }, uCol: { value: col.clone() }, uLen: { value: 60 } },
+  vertexShader: 'varying vec2 vU; varying vec3 vN; void main(){ vU = uv; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+  fragmentShader: `varying vec2 vU; varying vec3 vN; uniform float uPhase, uA, uFill, uLen; uniform vec3 uCol;
     void main(){
-      // fill front: the oil arrives from the housing edge (left, suction) or from the bore (right, pressure)
-      float u = uSide < 0. ? (vP.x + 33.2) / 27. : (vP.x - 6.) / 27.2;
-      if (u > uFill) discard;
-      float st = smoothstep(.35, .5, fract(vP.x / 7. - uPhase)) * (1. - smoothstep(.5, .65, fract(vP.x / 7. - uPhase)));
-      float edge = smoothstep(5.5, 4.6, abs(vP.y));
-      vec3 c = mix(uCol * .82, uCol * 1.25 + .08, st * .8);
-      gl_FragColor = vec4(c, uA * (.55 + .45 * edge)); }`,
+      if (vU.x > uFill) discard;                         // the oil front travels along the channel
+      float x = vU.x * uLen / 7. - uPhase;
+      float st = smoothstep(.35, .5, fract(x)) * (1. - smoothstep(.5, .65, fract(x)));
+      float rim = pow(1. - abs(vN.z), 1.5);
+      vec3 c = mix(uCol * .9, uCol * 1.3 + .1, st * .8) * (1. - .25 * rim);
+      gl_FragColor = vec4(c, uA); }`,
 });
+// Q0: suction port in the end cover, pressure port in the front cover, both axial (parallel to the bolts)
+const inCurveP = [[-12, 0, -78], [-12, 0, -34], [-11, 0, -18], [-8, 0, -7], [-4.5, 0, -2]];
+const outCurveP = [[4.5, 0, 2], [8, 0, 7], [15, 0, 18], [23, 0, 34], [23, 0, 82]];
 const PORT = {};
-for (const [k, side, col] of [['in', -1, OIL_LO], ['out', 1, OIL_HI]]) {
-  const groove = new THREE.Mesh(new THREE.ShapeGeometry(channelShape(side)), new THREE.MeshBasicMaterial({ color: '#15181c', transparent: true, opacity: 0, depthWrite: false }));
-  groove.position.z = BODY_L / 2 + .04;
-  const oil = new THREE.Mesh(new THREE.ShapeGeometry(channelShape(side)), flowMat(col)); oil.material.uniforms.uSide.value = side;
-  oil.position.z = BODY_L / 2 + .08;
+for (const [k, side, col, pts] of [['in', -1, OIL_LO, inCurveP], ['out', 1, OIL_HI, outCurveP]]) {
+  const curve = new THREE.CatmullRomCurve3(pts.map(q => new THREE.Vector3(...q)), false, 'centripetal');
+  const oil = new THREE.Mesh(new THREE.TubeGeometry(curve, 120, 3.1, 18, false), tubeMat(col));
+  oil.material.uniforms.uLen.value = curve.getLength(); oil.renderOrder = 7;
   const ch = new THREE.Mesh(new THREE.ShapeGeometry(chamberShape(side)), new THREE.MeshBasicMaterial({ color: col.clone(), transparent: true, opacity: 0, depthWrite: false }));
-  ch.position.z = -B0 / 2 + .3;
-  groove.renderOrder = 4; oil.renderOrder = 5; ch.renderOrder = 3;
-  root.add(groove, oil, ch); PORT[k] = { groove, oil, ch };
+  ch.position.z = -B0 / 2 + .3; ch.renderOrder = 3;
+  // pipe stub outside the cover (connection to the suction line / pressure line)
+  const z0 = side < 0 ? -BODY_L / 2 - 12 : BODY_L / 2 + 12, z1 = side < 0 ? -78 : 82, x = side < 0 ? -12 : 23;
+  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.4, Math.abs(z1 - z0), 32, 1, true), new THREE.MeshStandardMaterial({ color: '#9aa0a6', roughness: .4, metalness: .8, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+  pipe.rotation.x = Math.PI / 2; pipe.position.set(x, 0, (z0 + z1) / 2); pipe.renderOrder = 8;
+  root.add(oil, ch, pipe); PORT[k] = { oil, ch, pipe };
 }
-A.portIn = anchor(root, -HW, 0, BODY_L / 2);
-A.portOut = anchor(root, HW, 0, BODY_L / 2);
+A.inEnd = anchor(root, -12, 0, -78);
+A.outEnd = anchor(root, 23, 0, 82);
 
 // ---------- oil streams: in through the rear cover to the suction side, out of the pressure side through the front ----------
 const N_IN = 70, N_OUT = 70;
@@ -335,14 +339,13 @@ window.render = t => {
   for (const k of Object.keys(G)) {
     const e = layerE(k, t), v = VEC[k] || [0, 0, 0];
     let z = v[2] * e, y = 0;
-    if (k === 'front' || k === 'seal' || k === 'fbush') z += 60 * awayE(t) + dz;
     if (k === 'bolts') z += 80 * awayBolts(t);
-    if (k === 'rbush' || k === 'rear') z -= dz;
     G[k].position.set(0, y, z);
   }
-  // pack length: housing, bolts, bushings follow the gear width
-  G.body.scale.z = (BODY_L + 2 * dz) / BODY_L;
-  G.bolts.children.forEach((o, i) => { if (i % 2 === 0) o.scale.z = (BODY_L + 24 + 2 * dz) / (BODY_L + 24); else o.position.z = BODY_L / 2 + 12 + 2.75 + dz; });
+  // sizes: the housing stays the same outside (customer); inside, the gears get wider and the bushings thinner
+  const kb = (BODY_L / 2 - w / 2) / 16;
+  G.rbush.scale.z = G.fbush.scale.z = kb;
+  G.rbush.position.z += -BODY_L / 2 * (1 - kb); G.fbush.position.z += BODY_L / 2 * (1 - kb);
   for (const g of [gearD, gearN]) { g.userData.gw.scale.z = w / B0; g.userData.pockets.forEach(p => p.o.scale.z = w / B0); g.userData.dot.position.z = w / 2 + .2; }
   const sp = SPREAD * layerE('gears', t);
   gearD.position.y = YD + sp; gearN.position.y = YN - sp;
@@ -374,22 +377,21 @@ window.render = t => {
   if (false && inAmt > 0) stream(inPts, inCurve, N_IN, t, inAmt, .32);
   if (false && outAmt > 0) stream(outPts, outCurve, N_OUT, t, outAmt, .32);
   // front parts fade while away; the housing goes see-through for the sizes
-  const fa = 1 - awayE(t), fb = 1 - awayBolts(t);
-  for (const m of [M.coverF, M.bushF, M.rubber]) { m.opacity = fa; m.depthWrite = fa > .98; }
-  M.bolt.opacity = fb; M.bolt.depthWrite = fb > .98;
-  G.front.visible = G.seal.visible = G.fbush.visible = fa > .01; G.bolts.visible = fb > .01;
-  const glass = seg(t, T.size, T.size + .6) * (1 - seg(t, T.close, T.close + .8));
-  M.body.opacity = 1 - .75 * glass; M.body.depthWrite = glass < .05;
-  M.coverF.opacity *= 1 - .6 * glass;
+  // glass: from the dive inside to the close the housing, covers and bushings are see-through, the gears stay solid
+  const fb = 1 - awayBolts(t);
+  M.bolt.opacity = fb; M.bolt.depthWrite = fb > .98; G.bolts.visible = fb > .01;
+  const glass = seg(t, T.front - .6, T.front + .6) * (1 - seg(t, T.close, T.close + .8));
+  for (const [m, k] of [[M.body, .9], [M.cover, .88], [M.coverF, .9], [M.bush, .72], [M.bushF, .78], [M.rubber, .95]]) { m.opacity = 1 - k * glass; m.depthWrite = glass < .05; }
+  M.hole.opacity = 1 - glass;
 
   // ports: grooves appear with the inside view; suction oil from step 1, pressure oil from step 3, flow speed follows the gears
-  const ports = seg(t, T.front + .4, T.run) * (1 - seg(t, T.hush2 - .3, T.hush2 + .3));
+  const ports = seg(t, T.front + .4, T.run) * (1 - seg(t, T.size + .2, T.size + .8));
   const fillIn = ss(seg(t, T.s1 - .2, T.s1 + 1.4)), fillOut = ss(seg(t, T.s3 - .1, T.s3 + 1.4));
   const ph = turns(t) * Z / 6;    // stripes move with the tooth rate
   for (const [k, f] of [['in', fillIn], ['out', fillOut]]) {
     const P = PORT[k], vis = ports > .01;
-    P.groove.visible = P.oil.visible = P.ch.visible = vis; if (!vis) continue;
-    P.groove.material.opacity = .85 * ports;
+    P.oil.visible = P.ch.visible = P.pipe.visible = vis; if (!vis) continue;
+    P.pipe.material.opacity = .35 * ports;
     P.oil.material.uniforms.uA.value = .95 * ports; P.oil.material.uniforms.uFill.value = f * 1.02; P.oil.material.uniforms.uPhase.value = ph;
     P.ch.material.opacity = .9 * ports * (k === 'in' ? ss(seg(f, .7, 1)) : ss(seg(t, T.s3 - .9, T.s3 + .1)));
   }

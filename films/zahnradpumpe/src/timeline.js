@@ -14,9 +14,9 @@ const E = T.explode;
 export const UP = { bolts: E, front: E + .25, seal: E + .45, fbush: E + .65, gears: E + .85, rear: E + 1.05, rbush: E + 1.25 };
 export const UPDUR = 1.4, RETDUR = 1.1;
 // back together for the inside view: rear parts and gears first; the front cover, seal, bolts and front bushing stay away
-export const RET = { rbush: T.back, rear: T.back + .1, gears: T.back + .2 };
+export const RET = { rbush: T.back, rear: T.back + .1, gears: T.back + .2, fbush: T.back + .35, seal: T.back + .45, front: T.back + .5 };
 // the front parts come back for the sizes (housing goes see-through) and the close
-export const FRONT_BACK = { fbush: T.size, front: T.size + .15, seal: T.size + .15, bolts: T.close };
+export const FRONT_BACK = { bolts: T.close };
 
 // displacement series, group 1: cm³/rev → body length N (mm, catalogue table); gear width b = 12 + N − 70 (schematic)
 export const SIZES = [[0.8, 61.5], [1.6, 64], [2.1, 66], [3.2, 70], [4.2, 74], [5.8, 80], [8.0, 88]];
@@ -42,10 +42,10 @@ export const CAM = [
   [b(3, 2), 56, 20, 760, [0, 0, 50], 26, 330],
   [b(5, 1), 60, 21, 790, [0, 0, 50], 26, 330],
   [b(6, 1), 30, 14, 380, [0, 0, 4], 26, 80],
-  [T.run - .2, 6, 5, 262, [0, 0, 8], 26, 0],
-  [T.s1, 3, 4, 252, [0, 0, 8], 26, 0],
-  [T.s3 + 2, -3, 6, 245, [0, 0, 8], 26, 0],
-  [T.hush2 + .4, -4, 7, 245, [0, 0, 8], 26, 0],
+  [T.run - .2, -30, 9, 320, [3, -2, 0], 26, 0],
+  [T.s1, -32, 8, 305, [3, -2, 0], 26, 0],
+  [T.s3 + 2, -35, 7, 298, [3, -2, 0], 26, 0],
+  [T.hush2 + .4, -36, 7, 298, [3, -2, 0], 26, 0],
   [b(16), 40, 28, 430, [0, 0, 0], 26, 230],
   [b(18), 46, 28, 450, [0, 0, 0], 26, 230],
   [T.close + 1, 52, 22, 520, [0, 0, 4], 26, 120],

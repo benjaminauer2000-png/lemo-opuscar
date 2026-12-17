@@ -17,3 +17,7 @@ Quelle P = Produktseite „Mini External Gear Pump, Group 1“ des Zulieferers (
 | Q = V × n; 3,2 cm³/U × 1500 U/min ≈ 4,8 l/min | Rechnung | 3,2 × 1500 = 4800 cm³/min = 4,8 l/min (theoretisch, ohne Wirkungsgrad) |
 
 **Schematisch (im Film vermerkt):** Zähnezahl (12), Zahnform (Evolvente, Modul 1,67 aus Achsabstand 20 mm), Breite der Zahnräder und Buchsen, Form der Buchsen und Kanäle. Die Breite folgt der Maßtabelle N (b = 12 mm + N − 70 mm).
+
+**Korrekturen nach Kundenprüfung (17.12.2026):**
+- Anschlüsse axial wie Form Q0, parallel zu den Schraubenbohrungen: Saugstutzen im Enddeckel (x = −12 mm), Druckanschluss im Frontdeckel (x = 23 mm). Der Ölweg wird in einer Glas-Schrägansicht gezeigt.
+- Außenmaße bei allen Baugrößen gleich (Kundenvorgabe). Im Film wachsen nur die Zahnräder innen, die Lagerbuchsen werden dünner. Hinweis: Die Maßtabelle des Datenblatts nennt für N 61,5–88 mm. Laut Kunde sind die Pumpen von außen einheitlich.
