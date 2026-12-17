@@ -140,9 +140,9 @@ export function drawOverlay(t, cam, ctx) {
   }
   if (t > LBL.formula[0] - .05 && t < LBL.formula[1] + .1) {
     const a = fade(t, LBL.formula[0], .4) * (1 - fade(t, LBL.formula[1] - .3, .3)); g.globalAlpha = a;
-    g.fillStyle = INK; g.font = `500 44px ${MONO}`; g.fillText('Q = V × n', 150, 860);
-    g.fillStyle = DIM; g.font = `400 22px ${MONO}`; g.fillText('3,2 cm³/U × 1500 U/min ≈ 4,8 l/min', 152, 906);
-    if (a > .99) texts.push({ id: 'formula', text: 'Q = V × n 3,2 cm³/U × 1500 U/min ≈ 4,8 l/min', x0: 150, y0: 820, x1: 640, y1: 915 });
+    g.fillStyle = INK; g.font = `500 44px ${MONO}`; g.fillText('Q = V × n', 1290, 860);
+    g.fillStyle = DIM; g.font = `400 22px ${MONO}`; g.fillText('3,2 cm³/U × 1500 U/min ≈ 4,8 l/min', 1292, 906);
+    if (a > .99) texts.push({ id: 'formula', text: 'Q = V × n 3,2 cm³/U × 1500 U/min ≈ 4,8 l/min', x0: 1290, y0: 820, x1: 1790, y1: 915 });
   }
   // 6 · summary, left
   if (t > T.card) {
