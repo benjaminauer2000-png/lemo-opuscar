@@ -242,6 +242,14 @@ for (const [k, side, col, pts] of [['in', -1, OIL_LO, inCurveP], ['out', 1, OIL_
   root.add(oil, ch, pipe); PORT[k] = { oil, ch, pipe };
 }
 A.inEnd = anchor(root, -12, 0, -78);
+A.gD = anchor(gearD, 0, 0, B0 / 2 + .6); A.gN = anchor(gearN, 0, 0, B0 / 2 + .6);
+A.meshPt = anchor(root, 0, 0, B0 / 2);
+A.tip = anchor(root, BORE * Math.cos(2.5), YD + BORE * Math.sin(2.5), B0 / 2);
+A.bushS = anchor(G.rbush, -BORE + 2, YN - 3, -B0 / 2 - 2);
+A.shaft = anchor(root, 0, YD, BODY_L / 2 + 12 + 6.5 + 1);
+// sealing: the line of contact at the mesh glows
+const meshBar = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, B0), new THREE.MeshBasicMaterial({ color: '#ff9a4a', transparent: true, opacity: 0, depthWrite: false }));
+meshBar.renderOrder = 9; root.add(meshBar);
 A.outEnd = anchor(root, 23, 0, 82);
 
 // ---------- oil streams: in through the rear cover to the suction side, out of the pressure side through the front ----------
@@ -292,6 +300,8 @@ function widthAt(t) {
 function sizeIdx(t) { let k = -1; for (let i = 0; i < SIZE_T.length; i++) if (t >= SIZE_T[i]) k = i; return t >= T.sizeBack ? -2 : k; }
 // gear angle: start on T.run, one tooth per beat; slower while the pump closes, still turning at the end
 const TH_ARRIVE_T = T.s1 + 1.1;   // suction oil reaches the gear chamber (port fill, see below)
+// the first oil-filled gap reaches the mesh (travel 26° → 312°) and is pushed into the pressure port
+const T_OUT = TH_ARRIVE_T + (312 - 26) / (360 / Z * TOOTH_PER_S);
 function turns(t) {
   const w = 2 * Math.PI / Z * TOOTH_PER_S;
   const ramp = (a, d) => { const x = t - a; return x <= 0 ? 0 : x < d ? x * x / (2 * d) : x - d / 2; };
@@ -324,8 +334,8 @@ for (const k of Object.keys(RET)) EV.push({ t: +(RET[k] + RETDUR).toFixed(3), ty
 for (const k of Object.keys(FRONT_BACK)) EV.push({ t: +(FRONT_BACK[k] + RETDUR).toFixed(3), type: 'seat', part: k });
 for (let i = 0; i < 6; i++) EV.push({ t: +(TL.LBL.parts.t0 + i * TL.LBL.parts.step).toFixed(3), type: 'label', id: 'part' + i });
 EV.push({ t: T.hush1, type: 'hush' }, { t: T.hush2, type: 'hush' }, { t: T.front, type: 'dive' }, { t: T.run, type: 'run' });
-for (const id of ['zones', 's1', 's2', 's3', 'size', 'formula']) EV.push({ t: TL.LBL[id][0], type: 'label', id });
-EV.push({ t: T.s1 - .6, type: 'flow', d: 4.5 }, { t: T.s3, type: 'flow', d: 4.2 });
+for (const id of ['drive', 'zones', 's1', 's2', 's3', 'seal', 'pres', 'size', 'formula', 'rot']) EV.push({ t: TL.LBL[id][0], type: 'label', id });
+EV.push({ t: T.s1 - .2, type: 'flow', d: 4.5 }, { t: +T_OUT.toFixed(3), type: 'flow', d: 4.2 }, { t: T.pres + 1.5, type: 'press', d: 3 });
 SIZE_T.forEach((t, i) => EV.push({ t, type: 'size', i }));
 EV.push({ t: T.sizeBack, type: 'sizeBack' }, { t: T.close, type: 'pull' }, { t: T.card, type: 'card' });
 EV.sort((a, b) => a.t - b.t);
@@ -386,15 +396,19 @@ window.render = t => {
 
   // ports: grooves appear with the inside view; suction oil from step 1, pressure oil from step 3, flow speed follows the gears
   const ports = seg(t, T.front + .4, T.run) * (1 - seg(t, T.size + .2, T.size + .8));
-  const fillIn = ss(seg(t, T.s1 - .2, T.s1 + 1.4)), fillOut = ss(seg(t, T.s3 - .1, T.s3 + 1.4));
+  const fillIn = ss(seg(t, T.s1 - .2, T.s1 + 1.4)), fillOut = ss(seg(t, T_OUT, T_OUT + 1.8));
   const ph = turns(t) * Z / 6;    // stripes move with the tooth rate
   for (const [k, f] of [['in', fillIn], ['out', fillOut]]) {
     const P = PORT[k], vis = ports > .01;
     P.oil.visible = P.ch.visible = P.pipe.visible = vis; if (!vis) continue;
-    P.pipe.material.opacity = .35 * ports;
-    P.oil.material.uniforms.uA.value = .95 * ports; P.oil.material.uniforms.uFill.value = f * 1.02; P.oil.material.uniforms.uPhase.value = ph;
-    P.ch.material.opacity = .9 * ports * (k === 'in' ? ss(seg(f, .7, 1)) : ss(seg(t, T.s3 - .9, T.s3 + .1)));
+    const dimS = 1 - .8 * seg(t, T.seal, T.seal + .6) * (1 - seg(t, T.pres - .4, T.pres + .2));   // sealing: focus inside
+    P.pipe.material.opacity = .35 * ports * dimS;
+    P.oil.material.uniforms.uA.value = .95 * ports * (k === 'out' || k === 'in' ? lerp(.3, 1, dimS) : 1); P.oil.material.uniforms.uFill.value = f * 1.02; P.oil.material.uniforms.uPhase.value = ph;
+    P.ch.material.opacity = .9 * ports * (k === 'in' ? ss(seg(f, .7, 1)) : ss(seg(t, T_OUT - .6, T_OUT + .2)));
   }
+  const sealK = seg(t, T.seal + .4, T.seal + 1.2) * (1 - seg(t, T.pres - .3, T.pres + .3));
+  meshBar.visible = sealK > .01; meshBar.material.opacity = sealK * (.75 + .25 * Math.sin(t * 6)); meshBar.scale.z = w / B0;
+  for (const m of [M.bush, M.bushF]) m.opacity = lerp(m.opacity, .72, sealK);
   const kin = seg(t, T.front, T.run) * (1 - seg(t, T.hush2, T.size + .5));   // inside view: less mirror, more diffuse light
   inner.intensity = 2.2 * kin; inner.position.set(-120, 140, 260);
   M.body.metalness = lerp(.75, .35, kin); M.gear.metalness = lerp(.9, .55, kin); M.bush.metalness = lerp(1, .6, kin);

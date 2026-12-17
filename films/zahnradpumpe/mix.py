@@ -1,6 +1,6 @@
 # Score + foley + mix for the gear-pump training film. Reads events.json (window.EV from the page) and the timeline grid.
 # usage (from the library root): .venv/bin/python films/zahnradpumpe/mix.py   → out/mix.wav, out/stems/*.wav
-# 100 BPM, 4/4, bar = 2.4 s, one steady pulse from the first bar to the card; one gear tooth passes per beat.
+# 100 BPM, 4/4, bar = 2.4 s, 38 bars; one steady pulse from the first bar to the card; one gear tooth passes every two beats.
 # Tuned mallets, round bass, dry kick and small percussion (STYLE.md §7); the two near-silences are two-beat stops on the grid.
 import sys, json, pathlib
 import numpy as np, soundfile as sf
@@ -17,7 +17,7 @@ b = lambda bar, beat=0: round(bar * BAR + beat * BEAT, 3)
 N = int((DUR + .5) * SR)
 
 # ---------- score ----------
-SIZE_T = [b(16, k) for k in range(4)] + [b(17, k) for k in range(3)]   # = timeline.js SIZE_T
+SIZE_T = [b(26, k) for k in range(4)] + [b(27, k) for k in range(3)]   # = timeline.js SIZE_T
 CH = {   # chord tones (low → high)
   'Am': ['A1', 'A2', 'E3', 'A3', 'C4', 'E4', 'A4', 'C5', 'E5'],
   'F':  ['F1', 'F2', 'C3', 'F3', 'A3', 'C4', 'F4', 'A4', 'C5'],
@@ -27,8 +27,8 @@ CH = {   # chord tones (low → high)
 PROG = ['Am', 'F', 'C', 'G']
 ev = []
 chord_of = lambda bar: CH[PROG[int(bar) % 4]]
-STOPS = [(b(5), b(5, 2)), (b(15), b(15, 2))]          # two-beat stops: before the reassembly, before the sizes
-CARD = b(21); FINAL = b(24); END = DUR
+STOPS = [(b(5), b(5, 2)), (b(25), b(25, 2))]          # two-beat stops: before the reassembly, before the sizes
+CARD = b(34); FINAL = b(37); END = DUR
 def stopped(t): return any(a - 1e-6 <= t < z - 1e-6 for a, z in STOPS) or t >= FINAL
 def put(t, *x):
   if not stopped(t): ev.append((t,) + x)
@@ -61,18 +61,19 @@ for bar in range(2, 5):
 # reassembly, dive inside (bar 5.5 – 6)
 for bar in (5, 6):
   kick4(bar, .66); bass8(bar, .64); hat8(bar, .22); mar16(bar, .36)
-# inside: suction, carrying, displacement (bar 7 – 14.5): same pulse, lighter top, bowed pad
-for bar in range(7, 15):
-  kick4(bar, .6); bass8(bar, .6); hat8(bar, .18); pad(bar, .22); mar16(bar, .28)
-# sizes (bar 15.5 – 17): groove + one glockenspiel note per size, rising
-for bar in (15, 16, 17):
+# inside: drive, suction, carrying, displacement, sealing, pressure (bar 7 – 24.5): same pulse, lighter top, bowed pad
+for bar in range(7, 25):
+  kick4(bar, .6); bass8(bar, .6); hat8(bar, .18); pad(bar, .22); mar16(bar, .28 if bar < 22 else .34)
+  if bar >= 22: clap(bar, .3)   # pressure builds: a little more drive
+# sizes (bar 25.5 – 27): groove + one glockenspiel note per size, rising
+for bar in (25, 26, 27):
   kick4(bar); bass8(bar); hat8(bar); clap(bar); mar16(bar, .42)
 for t, n in zip(SIZE_T, ['A5', 'C6', 'D6', 'E6', 'G6', 'A6', 'C7']): put(t, 'glockenspiel', n, .8, .4, .3)
-# formula, close (bar 18 – 20)
-for bar in range(18, 21):
-  kick4(bar, .72); bass8(bar, .7); hat8(bar, .26); clap(bar); mar16(bar, .44)
-# summary card (bar 21 – 23): pulse drops to bass + pad + soft marimba, then the resolve at bar 24
-for bar in range(21, 24):
+# formula, close, direction of rotation (bar 28 – 33)
+for bar in range(28, 34):
+  kick4(bar, .7); bass8(bar, .68); hat8(bar, .25); clap(bar); mar16(bar, .42)
+# summary card (bar 34 – 36): pulse drops to bass + pad + soft marimba, then the resolve at bar 37
+for bar in range(34, 37):
   bass8(bar, .5); pad(bar, .22); mar16(bar, .26); kick4(bar, .4)
 for i, p in enumerate(['C4', 'E4', 'G4', 'C5']): ev.append(dict(t=FINAL + i * .02, inst='vibraphone_bowed', pitch=p, dur=END - FINAL, vel=.32, pan=-.3 + .2 * i, attack=.1))
 ev.append((FINAL, 'jazz_bass', 'C2', 2.5, .66, 0)); ev.append((FINAL, 'bass_drum', None, None, .6, 0))
@@ -124,8 +125,8 @@ for e in EV:
   elif ty == 'dive': add(fol, whoosh(1.2, 1), t, .3, 0)
   elif ty == 'run':   # the gears turn: one quiet mesh tick per tooth (= per beat) until the close slows them
     k = 0
-    while t + k * BEAT < b(19) + .5:
-      tt0 = t + k * BEAT
+    while t + k * 2 * BEAT < b(34):
+      tt0 = t + k * 2 * BEAT
       if not any(a <= tt0 < z for a, z in STOPS): add(fol, mesh(), tt0, .05, .05)
       k += 1
   elif ty == 'flow': add(fol, liquid(e.get('d', 1.6)), t, .2, -.1)
@@ -135,6 +136,8 @@ for e in EV:
   elif ty == 'hush': add(fol, suck(), t + .4, .08, 0)
   elif ty == 'pull': add(fol, whoosh(.9, 1), t, .22, 0)
   elif ty == 'card': add(fol, metal_land(.5), t, .1, 0)
+  elif ty == 'press':   # pressure building in the line: low rising hiss
+    d = e.get('d', 3); tt = t_(d); add(fol, norm(bp(noise(d), 300, 1400) * (tt / d) ** 1.5 * np.exp(-np.maximum(0, tt - d + .4) * 6)), t, .07, .3)
 # room tone under everything
 rt = lp(brown(DUR + .5), 260) * .006
 fol[:len(rt), 0] += rt; fol[:len(rt), 1] += rt * .97
