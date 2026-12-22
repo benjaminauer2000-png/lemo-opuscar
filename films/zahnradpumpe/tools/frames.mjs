@@ -1,4 +1,4 @@
-// Resumable frame render: node films/auer-aggregat/tools/frames.mjs <demo> [--fps 24] [--workers 2] [--q 'ss=1.5']
+// Resumable frame render: node films/zahnradpumpe/tools/frames.mjs <demo> [--fps 24] [--workers 2] [--q 'ss=1.5'] [--max N]
 // writes <demo>/out/frames/f_00000.jpg …, skips frames already on disk; encode afterwards with ffmpeg
 import fs from 'fs'; import path from 'path';
 import { openDemo, closeServer } from '../../../core/render/page.mjs';
@@ -8,7 +8,7 @@ const fdir = path.join(dir, 'out', 'frames'); fs.mkdirSync(fdir, { recursive: tr
 const name = f => path.join(fdir, `f_${String(f).padStart(5, '0')}.jpg`);
 const probe = await openDemo(dir, { q: Q }); const DUR = await probe.page.evaluate(() => window.DUR); await probe.browser.close();
 const TOTAL = Math.round(DUR * FPS);
-const todo = [...Array(TOTAL).keys()].filter(f => !fs.existsSync(name(f)));
+const todo = [...Array(TOTAL).keys()].filter(f => !fs.existsSync(name(f))).slice(0, +opt('--max', 1e9));   // --max N: render at most N frames, then stop
 console.log(`${TOTAL - todo.length}/${TOTAL} on disk, ${todo.length} to go`);
 let next = 0, done = 0; const t0 = Date.now();
 await Promise.all([...Array(WK)].map(async () => {
