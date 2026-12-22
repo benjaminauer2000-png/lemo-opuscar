@@ -1,0 +1,311 @@
+1
+00:00:02,000 --> 00:00:07,470
+Die Zahnradpumpe gehört zu den am häufigsten eingesetzten Pumpen in der Hydraulik.
+
+2
+00:00:07,520 --> 00:00:09,550
+Ihre Aufgabe besteht darin,
+
+3
+00:00:09,600 --> 00:00:12,200
+mechanische Antriebsenergie in hydraulische Energie
+
+4
+00:00:12,200 --> 00:00:16,450
+umzuwandeln und Hydrauliköl durch ein System zu fördern.
+
+5
+00:00:16,500 --> 00:00:19,820
+Doch wie funktioniert eine Zahnradpumpe eigentlich?
+
+6
+00:00:21,000 --> 00:00:25,850
+Eine Außenzahnradpumpe besteht im Wesentlichen aus einem Pumpengehäuse,
+
+7
+00:00:25,900 --> 00:00:28,470
+zwei ineinandergreifenden Zahnrädern,
+
+8
+00:00:28,520 --> 00:00:33,920
+einer Antriebswelle, Lagerungen sowie einem Saug- und einem Druckanschluss.
+
+9
+00:00:34,260 --> 00:00:37,220
+Eines der beiden Zahnräder wird über die Antriebswelle
+
+10
+00:00:37,220 --> 00:00:40,400
+beispielsweise von einem Elektromotor angetrieben.
+
+11
+00:00:40,460 --> 00:00:46,200
+Durch den Zahneingriff wird das zweite Zahnrad in die entgegengesetzte Drehrichtung versetzt.
+
+12
+00:00:47,300 --> 00:00:52,450
+Um hydraulische Systeme in Schaltplänen einheitlich und verständlich darzustellen,
+
+13
+00:00:52,500 --> 00:00:55,870
+werden genormte hydraulische Schaltzeichen verwendet.
+
+14
+00:00:55,920 --> 00:00:59,870
+Eine Hydraulikpumpe wird durch einen Kreis mit einem ausgefüllten,
+
+15
+00:00:59,920 --> 00:01:02,810
+nach außen gerichteten Dreieck dargestellt.
+
+16
+00:01:02,860 --> 00:01:07,210
+Das ausgefüllte Dreieck kennzeichnet ein hydraulisches Bauteil.
+
+17
+00:01:07,260 --> 00:01:09,570
+Seine Ausrichtung nach außen verdeutlicht,
+
+18
+00:01:09,620 --> 00:01:15,320
+dass die Pumpe Hydrauliköl fördert und mechanische Energie in hydraulische Energie umwandelt.
+
+19
+00:01:15,320 --> 00:01:20,370
+Die beiden Anschlusslinien stellen den Saug- und den Druckanschluss dar.
+
+20
+00:01:20,420 --> 00:01:25,610
+Die seitlich dargestellte Welle symbolisiert den mechanischen Antrieb der Pumpe.
+
+21
+00:01:25,660 --> 00:01:29,620
+Da die hier betrachtete Zahnradpumpe ein konstantes geometrisches
+
+22
+00:01:29,620 --> 00:01:33,670
+Verdrängungsvolumen besitzt und für eine Förderrichtung ausgelegt ist,
+
+23
+00:01:33,720 --> 00:01:37,090
+wird sie mit diesem einfachen Schaltzeichen dargestellt.
+
+24
+00:01:37,140 --> 00:01:40,610
+Das Schaltzeichen gibt Aufschluss über die Funktion der Pumpe,
+
+25
+00:01:40,660 --> 00:01:44,480
+jedoch nicht unmittelbar über ihre konstruktive Bauart.
+
+26
+00:01:45,700 --> 00:01:51,990
+Sobald sich die Zahnräder drehen, bewegen sich die Zähne auf der Saugseite aus dem Zahneingriff.
+
+27
+00:01:52,040 --> 00:01:56,250
+Dadurch vergrößert sich der verfügbare Raum und der Druck sinkt.
+
+28
+00:01:56,300 --> 00:01:59,440
+Durch die entstehende Druckdifferenz strömt Hydrauliköl
+
+29
+00:01:59,440 --> 00:02:02,820
+aus dem Tank in die Pumpe und füllt die Zahnzwischenräume.
+
+30
+00:02:04,100 --> 00:02:08,120
+Das Hydrauliköl wird nun in den Zahnzwischenräumen entlang der
+
+31
+00:02:08,120 --> 00:02:12,750
+Gehäuseinnenwand von der Saugseite zur Druckseite transportiert.
+
+32
+00:02:12,800 --> 00:02:16,530
+Dabei fließt das Öl nicht zwischen den beiden Zahnrädern hindurch,
+
+33
+00:02:16,580 --> 00:02:19,450
+sondern jeweils an deren Außenseiten entlang.
+
+34
+00:02:19,500 --> 00:02:23,140
+Der Zahneingriff in der Mitte trennt die Saugseite weitgehend
+
+35
+00:02:23,140 --> 00:02:27,480
+von der Druckseite und begrenzt den Rückfluss des Hydrauliköls.
+
+36
+00:02:28,100 --> 00:02:31,830
+Auf der Druckseite greifen die Zähne wieder ineinander.
+
+37
+00:02:31,880 --> 00:02:35,870
+Dadurch verkleinert sich der verfügbare Raum zwischen den Zähnen.
+
+38
+00:02:35,920 --> 00:02:39,480
+Das Hydrauliköl wird aus den Zahnzwischenräumen verdrängt und
+
+39
+00:02:39,480 --> 00:02:43,040
+über den Druckanschluss in das Hydrauliksystem gefördert.
+
+40
+00:02:43,260 --> 00:02:48,540
+Dieser Vorgang wiederholt sich kontinuierlich, solange die Zahnräder angetrieben werden.
+
+41
+00:02:48,660 --> 00:02:53,160
+Eine Zahnradpumpe zählt daher zur Gruppe der Verdrängerpumpen.
+
+42
+00:02:54,300 --> 00:02:57,560
+Entgegen einer weitverbreiteten Annahme erzeugt eine
+
+43
+00:02:57,560 --> 00:03:01,430
+Zahnradpumpe nicht unmittelbar einen festgelegten Druck,
+
+44
+00:03:01,480 --> 00:03:04,020
+sondern zunächst einen Volumenstrom.
+
+45
+00:03:04,140 --> 00:03:06,990
+Der hydraulische Druck entsteht durch den Widerstand,
+
+46
+00:03:07,040 --> 00:03:10,850
+den das Hydrauliksystem diesem Volumenstrom entgegensetzt.
+
+47
+00:03:10,900 --> 00:03:14,790
+Je größer beispielsweise die Belastung eines Hydraulikzylinders ist,
+
+48
+00:03:14,840 --> 00:03:19,110
+desto höher muss der Druck sein, um diese Belastung zu überwinden.
+
+49
+00:03:19,160 --> 00:03:23,620
+Ein Druckbegrenzungsventil schützt das System vor einem unzulässig hohen Druck,
+
+50
+00:03:23,620 --> 00:03:26,640
+indem es beim Erreichen des eingestellten Drucks
+
+51
+00:03:26,640 --> 00:03:30,160
+einen Rückfluss des Hydrauliköls zum Tank ermöglicht.
+
+52
+00:03:31,400 --> 00:03:36,000
+Der theoretische Volumenstrom einer Zahnradpumpe lässt sich anhand ihres
+
+53
+00:03:36,000 --> 00:03:40,710
+geometrischen Verdrängungsvolumens und ihrer Antriebsdrehzahl berechnen.
+
+54
+00:03:40,760 --> 00:03:43,530
+Hierfür verwenden wir folgende Formel:
+
+55
+00:03:43,580 --> 00:03:46,070
+Q = V × n.
+
+56
+00:03:46,120 --> 00:03:48,790
+Dabei steht Q für den Volumenstrom,
+
+57
+00:03:48,840 --> 00:03:55,210
+V für das geometrische Verdrängungsvolumen pro Umdrehung und n für die Drehzahl.
+
+58
+00:03:55,260 --> 00:03:58,160
+Betrachten wir hierzu ein Beispiel aus unserem Betrieb.
+
+59
+00:03:58,160 --> 00:04:02,820
+Ein 12-Volt-Gleichstrommotor treibt eine Zahnradpumpe mit einem
+
+60
+00:04:02,820 --> 00:04:07,790
+Verdrängungsvolumen von 3,2 Kubikzentimetern pro Umdrehung an.
+
+61
+00:04:07,840 --> 00:04:13,010
+Der Motor besitzt eine Leerlaufdrehzahl von 3.000 Umdrehungen pro Minute.
+
+62
+00:04:13,060 --> 00:04:16,610
+Diese entspricht der Drehzahl des Motors ohne Last.
+
+63
+00:04:16,660 --> 00:04:18,870
+Multiplizieren wir diese beiden Werte,
+
+64
+00:04:18,920 --> 00:04:22,860
+erhalten wir einen theoretischen Volumenstrom von 9.600
+
+65
+00:04:22,860 --> 00:04:27,340
+Kubikzentimetern beziehungsweise 9,6 Litern pro Minute.
+
+66
+00:04:27,340 --> 00:04:33,270
+Je höher die Drehzahl oder je größer das Verdrängungsvolumen der Zahnradpumpe ist,
+
+67
+00:04:33,320 --> 00:04:35,750
+desto größer ist der Volumenstrom.
+
+68
+00:04:35,800 --> 00:04:40,470
+Im tatsächlichen Betrieb sinkt die Motordrehzahl mit zunehmender Belastung.
+
+69
+00:04:40,520 --> 00:04:45,160
+In Verbindung mit den internen Leckagen der Zahnradpumpe ergibt sich daher ein
+
+70
+00:04:45,160 --> 00:04:50,500
+geringerer tatsächlicher Volumenstrom als der hier berechnete theoretische Wert.
+
+71
+00:04:51,800 --> 00:04:56,370
+Zusammengefasst arbeitet die Zahnradpumpe nach dem Verdrängerprinzip:
+
+72
+00:04:56,420 --> 00:04:58,350
+Hydrauliköl wird angesaugt,
+
+73
+00:04:58,400 --> 00:05:02,930
+in den Zahnzwischenräumen transportiert und auf der Druckseite verdrängt.
+
+74
+00:05:02,980 --> 00:05:06,340
+Der Volumenstrom wird maßgeblich durch das Verdrängungsvolumen
+
+75
+00:05:06,340 --> 00:05:09,430
+der Pumpe und die Drehzahl des Antriebs bestimmt,
+
+76
+00:05:09,480 --> 00:05:13,550
+während der hydraulische Druck durch die Widerstände im System entsteht.
+
+77
+00:05:13,600 --> 00:05:19,220
+Dank ihres einfachen Aufbaus, ihrer kompakten Bauweise und ihrer Robustheit findet die
+
+78
+00:05:19,220 --> 00:05:25,020
+Zahnradpumpe in zahlreichen mobilen und industriellen Hydraulikanwendungen Verwendung.
