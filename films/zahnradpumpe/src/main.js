@@ -1,4 +1,5 @@
-// External gear pump, group 1 (form Q0), exploded and running. render(t) draws one frame; everything is a function of t.
+// External gear pump, group 1 (form Q0), v4: follows the customer's narration. The AUER unit (customer CAD) opens,
+// the schematic pump takes its pump's place. render(t) draws one frame; everything is a function of t.
 // Units: mm. Pump axis = z, shaft end toward +z; y up. Drive gear on top (y = +10), driven gear below (y = −10), centre distance 20 mm.
 // Outer dimensions from the supplier's Q0 drawing (ref/massblatt-q0.jpg); internals schematic (FACTS.md).
 import * as THREE from 'three';
@@ -9,7 +10,7 @@ import { clamp, lerp, seg, ss, eio, eo, track } from '/core/lib.js';
 import { initOverlay, drawOverlay, overlayTexts } from './overlay.js';
 import * as TL from './timeline.js';
 
-const { T, DUR, UP, UPDUR, RET, RETDUR, FRONT_BACK, CAM, SIZES, SIZE_T, TOOTH_PER_S } = TL;
+const { T, DUR, UP, UPDUR, RET, RETDUR, FRONT_BACK, CAM, SPEED, LBL, P6, TH_ARRIVE_T } = TL;
 const W = 1920, H = 1080;
 const Q = new URLSearchParams(location.search);
 const NOGL = Q.has('nogl');
@@ -23,7 +24,7 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 document.getElementById('stage').appendChild(renderer.domElement);
 renderer.domElement.style.width = W + 'px'; renderer.domElement.style.height = H + 'px';
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(26, W / H, 5, 3000);
+const camera = new THREE.PerspectiveCamera(26, W / H, 5, 6000);
 const post = makePost(renderer, scene, camera, W, H, { ssaa: SS, ao: true, aoRadius: 3, aoThickness: 2.5, aoScale: 1.4, aoAmt: .55 });
 post.bloom.strength = .3; post.bloom.radius = .45; post.bloom.threshold = 2.2;
 post.vig.uniforms.amt.value = .34; post.vig.uniforms.contrast.value = .08; post.vig.uniforms.warm.value = .06;
@@ -41,7 +42,7 @@ scene.environmentIntensity = .36; scene.environmentRotation = new THREE.Euler(0,
 RectAreaLightUniformsLib.init();
 const key = new THREE.DirectionalLight('#fff1e2', 1.6);
 key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
-Object.assign(key.shadow.camera, { left: -300, right: 300, top: 300, bottom: -300, near: 20, far: 1500 });
+Object.assign(key.shadow.camera, { left: -300, right: 300, top: 300, bottom: -300, near: 20, far: 4000 });
 key.shadow.bias = -.0004; key.shadow.normalBias = .15; key.shadow.radius = 6; key.shadow.blurSamples = 16;
 scene.add(key, key.target);
 const rim = new THREE.RectAreaLight('#dfe9ff', 3.4, 300, 90); scene.add(rim);
@@ -60,9 +61,10 @@ const M = {
   rubber: new THREE.MeshStandardMaterial({ color: '#202022', roughness: .85 }),
   bolt: new THREE.MeshStandardMaterial({ color: '#8d9298', roughness: .3, metalness: 1 }),
   hole: new THREE.MeshBasicMaterial({ color: '#0a0b0c' }),
+  shaft: new THREE.MeshStandardMaterial({ color: '#d4d7db', roughness: .36, metalness: .9 }),
 };
 const FRONT_MATS = [M.coverF, M.bushF, M.rubber, M.bolt];
-for (const m of [...FRONT_MATS, M.body, M.cover, M.bush, M.hole]) m.transparent = true;
+for (const m of Object.values(M)) m.transparent = true;
 const mesh = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; };
 const extrude = (shape, depth, z0, m, bevel = .6) => {
   const g = new THREE.ExtrudeGeometry(shape, { depth: depth - 2 * bevel, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 48 });
@@ -124,8 +126,8 @@ function makeGear(drive) {
   const grp = new THREE.Group(), spin = new THREE.Group(); grp.add(spin);
   const gw = mesh(new THREE.ExtrudeGeometry(gearShape(), { depth: B0 - .6, bevelEnabled: true, bevelThickness: .3, bevelSize: .25, bevelSegments: 1, curveSegments: 12 }), M.gear);
   gw.geometry.translate(0, 0, -B0 / 2 + .3); spin.add(gw);
-  const shaft = cylZ(4.75, drive ? 66 : 44, -22, M.gear, 32); spin.add(shaft);   // journals run in the bushings
-  if (drive) { const tang = mesh(new THREE.BoxGeometry(9.5, 5, 6), M.gear); tang.position.set(0, 0, 47); spin.add(tang); }
+  const shaft = cylZ(4.75, drive ? 66 : 44, -22, drive ? M.shaft : M.gear, 32); spin.add(shaft);   // journals run in the bushings
+  if (drive) { const tang = mesh(new THREE.BoxGeometry(9.5, 5, 6), M.shaft); tang.position.set(0, 0, 47); spin.add(tang); }
   // tracer dots on one tooth, as in the reference animation
   const dot = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, .6, 16), new THREE.MeshBasicMaterial({ color: '#ff5a3c' }));
   dot.rotation.x = Math.PI / 2; const da = drive ? -Math.PI / 2 + 2 * Math.PI / Z * 2 : Math.PI / 2 + 2 * Math.PI / Z * 2;   // on a tooth, local tooth centres are k · 30°
@@ -177,8 +179,9 @@ for (const [x, y] of BOLTS) {
   const sh = cylZ(4, BODY_L + 24, -BODY_L / 2 - 12, M.bolt, 24, x, y); bolts.add(sh);
   const hd = new THREE.Mesh(new THREE.CylinderGeometry(6.6, 6.6, 5.5, 6), M.bolt); hd.rotation.x = Math.PI / 2; hd.position.set(x, y, BODY_L / 2 + 12 + 2.75); hd.castShadow = true; bolts.add(hd);
 }
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShadowMaterial({ color: '#000000', opacity: .42 }));
-floor.rotation.x = -Math.PI / 2; floor.position.y = -HH - .5; floor.receiveShadow = true; scene.add(floor);
+const FLOOR_Y = -60;   // the unit's tank stands on it (the pump floats above while it is alone)
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.ShadowMaterial({ color: '#000000', opacity: .42 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR_Y; floor.receiveShadow = true; scene.add(floor);
 
 // label anchors (in the groups, so they travel with the parts)
 const A = {};
@@ -193,7 +196,11 @@ A.suction = anchor(root, -7.5, 0, B0 / 2);
 A.pressure = anchor(root, 7.5, 0, B0 / 2);
 A.inlet = anchor(root, -9, 0, B0 / 2);
 A.outlet = anchor(root, 9, 0, B0 / 2);
-A.gap = anchor(root, 0, 0, 0);    // follows one carried tooth gap (set each frame)
+A.gap = anchor(root, 0, 0, 0);
+A.shaftTip = anchor(gearD, 0, 0, 47);
+A.inHole = anchor(rear, -12, 0, -BODY_L / 2 - 12.7);
+A.outHole = anchor(front, 23, 0, BODY_L / 2 + 12.1);
+A.bodyTop = anchor(G.body, 14, HH, 6);    // follows one carried tooth gap (set each frame)
 
 // ---------- ports (schematic section, axial view): suction channel left, pressure channel right ----------
 // Drawn like a cut-away diagram: the channels lie on the housing face and run into the gear chamber; the chambers
@@ -252,61 +259,94 @@ const meshBar = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, B0), new THREE.Me
 meshBar.renderOrder = 9; root.add(meshBar);
 A.outEnd = anchor(root, 23, 0, 82);
 
-// ---------- oil streams: in through the rear cover to the suction side, out of the pressure side through the front ----------
-const N_IN = 70, N_OUT = 70;
-const pg = new THREE.SphereGeometry(1.05, 10, 8);
-const inMat = new THREE.MeshBasicMaterial({ color: OIL_LO.clone().multiplyScalar(1.3), transparent: true, depthWrite: false });
-const outMat = new THREE.MeshBasicMaterial({ color: OIL_HI.clone().multiplyScalar(1.5), transparent: true, depthWrite: false });
-const inPts = new THREE.InstancedMesh(pg, inMat, N_IN), outPts = new THREE.InstancedMesh(pg, outMat, N_OUT);
-inPts.renderOrder = outPts.renderOrder = 6; root.add(inPts, outPts);
-const inCurve = new THREE.CatmullRomCurve3([[-12, 0, -60], [-12, 0, -34], [-11, 0, -16], [-8.5, 0, -4], [-7, 0, 4]].map(p => new THREE.Vector3(...p)));
-const outCurve = new THREE.CatmullRomCurve3([[7, 0, -3], [8.5, 0, 6], [14, 0, 18], [23, 0, 34], [23, 0, 70]].map(p => new THREE.Vector3(...p)));
-const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-const dummy = new THREE.Object3D();
-function stream(im, curve, n, t, amt, speed) {
-  for (let i = 0; i < n; i++) {
-    const u = ((t * speed + i / n + rnd(i) * .02) % 1 + 1) % 1, p = curve.getPointAt(u);
-    const j = (rnd(i + 9) - .5) * 4.5, k = (rnd(i + 21) - .5) * 4.5;
-    dummy.position.set(p.x + j * .5, p.y + k, p.z + j * .3);
-    dummy.scale.setScalar(amt * (u < .08 ? u / .08 : u > .9 ? (1 - u) / .1 : 1));
-    dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix);
-  }
-  im.instanceMatrix.needsUpdate = true; im.material.opacity = .9 * Math.min(1, amt);
-}
+// ---------- the AUER unit (customer CAD, films/auer-aggregat/cad → data/parts.*), rotated so its pump lies on the pump axis ----------
+// unit coordinates: x = main axis (motor +x, tank −x), y up. Here: unit x → pump z, so the CAD pump's mounting flange
+// (x = −16.3) meets the schematic flange (z = 40.5) and its shaft (y ≈ 72) the schematic drive shaft (y = +10).
+const agg = new THREE.Group(); agg.rotation.y = -Math.PI / 2; agg.position.set(-3.5, FLOOR_Y, 56.8); scene.add(agg);
+const AM = {
+  hdpe: new THREE.MeshPhysicalMaterial({ color: '#e9e7e1', roughness: .5, sheen: .4, sheenRoughness: .6, sheenColor: '#ffffff', clearcoat: .15, clearcoatRoughness: .5 }),
+  zinc: new THREE.MeshPhysicalMaterial({ color: '#b9bdc2', roughness: .34, metalness: 1, clearcoat: .2, clearcoatRoughness: .3 }),
+  alu: new THREE.MeshPhysicalMaterial({ color: '#d7dade', roughness: .3, metalness: 1, clearcoat: .1 }),
+  pumpBody: new THREE.MeshStandardMaterial({ color: '#a4a8ad', roughness: .45, metalness: .9 }),
+  steel: new THREE.MeshStandardMaterial({ color: '#c4c7cb', roughness: .34, metalness: 1 }),
+  bolt: new THREE.MeshStandardMaterial({ color: '#8d9298', roughness: .3, metalness: 1 }),
+  black: new THREE.MeshPhysicalMaterial({ color: '#2a2b2e', roughness: .45, clearcoat: .2 }),
+  rubber: new THREE.MeshStandardMaterial({ color: '#232325', roughness: .85 }),
+  red: new THREE.MeshPhysicalMaterial({ color: '#c3141f', roughness: .45, clearcoat: .3, clearcoatRoughness: .4 }),
+  redSoft: new THREE.MeshPhysicalMaterial({ color: '#c01a22', roughness: .7, sheen: .3 }),
+  mesh: new THREE.MeshStandardMaterial({ color: '#7f858c', roughness: .5, metalness: .8 }),
+  copper: new THREE.MeshStandardMaterial({ color: '#b87333', roughness: .35, metalness: 1 }),
+};
+for (const m of Object.values(AM)) m.transparent = true;
+AM.motor = AM.zinc.clone();   // the motor glows warm for "mechanical energy"
+const META = await (await fetch('../auer-aggregat/data/parts.json')).json();
+const BUF = await (await fetch('../auer-aggregat/data/parts.bin')).arrayBuffer();
+const AMAT = i => {
+  const p = META[i], n = p.name;
+  if (p.part.startsWith('500208')) return AM.alu;
+  if (p.part.includes('Kunststofftank')) return AM.hdpe;
+  if (p.part.startsWith('Belüftungsfilter') || p.part.startsWith('Verschlussschraube')) return AM.red;
+  if (p.part.startsWith('M6x12') || p.part.startsWith('M8x80') || n.startsWith('Schraube')) return AM.bolt;
+  if (p.part === 'CBT-F20') return i === 27 ? AM.pumpBody : AM.steel;
+  if (p.part === 'Ansaugfilter') return AM.mesh;
+  if (p.part.startsWith('Dichtungsring')) return AM.rubber;
+  if (n.startsWith('DC12V')) return AM.motor;
+  if (n === 'Relais') return AM.zinc;
+  if (n.startsWith('16FC')) return AM.redSoft;
+  if (n.startsWith('Kabel') || n.startsWith('Abdeckung')) return AM.rubber;
+  if (p.part.startsWith('12V')) return AM.copper;
+  if (n === 'Magnetspule EW' || n === 'Magnetschalter') return AM.black;
+  if (p.part.startsWith('Druckbegrenzung')) return i === 5 ? AM.zinc : AM.steel;
+  return AM.steel;
+};
+const AMESH = [];
+META.forEach((p, i) => {
+  const P = new Float32Array(BUF, p.off, p.nv * 3), N = new Float32Array(BUF, p.off + p.nv * 12, p.nv * 3), I = new Uint32Array(BUF, p.off + p.nv * 24, p.ni);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setIndex(new THREE.BufferAttribute(I, 1));
+  let mat = AMAT(i);
+  // the pump's own parts get their own materials, so the unit can fade round them
+  if ([25, 26, 27, 31, 32].includes(i)) { mat = mat.clone(); mat.userData.pump = true; }
+  const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; agg.add(m); AMESH[i] = m;
+});
+const PUMP_IDS = [25, 26, 27, 31, 32];
+const AA = {};
+AA.pump = anchor(agg, -60, 99, -10); AA.motor = anchor(agg, 120, 129, -6); AA.P = anchor(agg, 1.2, 138.5, -11.1);
+AA.shaft = anchor(agg, 10, 72, -2);
+// oil from the pump up through the block to P (catalogue p. 24, circuit A101)
+const AACC = new THREE.Color('#4aa3ff');
+const aOil = (() => {
+  const pts = [[-60, 58, -4], [-20, 58, -4], [-4, 52, -20], [1, 49, -42], [1, 80, -30], [1.2, 118, -11.1], [1.2, 138.5, -11.1], [1.2, 250, -11.1]];
+  const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), false, 'catmullrom', .1);
+  const g = new THREE.TubeGeometry(curve, 200, 3.0, 10);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: AACC.clone().multiplyScalar(2.2), transparent: true, depthWrite: false, depthTest: false }));
+  m.renderOrder = 10; m.userData.n = g.index.count; agg.add(m); return m;
+})();
 
 // ---------- motion ----------
 const pop = x => 1 - Math.pow(1 - ss(x), 3);
 const VEC = { bolts: [0, 0, 210], front: [0, 0, 140], seal: [0, 0, 175], fbush: [0, 0, 95], gears: [0, 0, 55], rear: [0, 0, -95], rbush: [0, 0, -58], body: [0, 0, 0] };
-const SPREAD = 9;   // gears also move apart vertically when out of the housing
+const SPREAD = 9;
 function layerE(k, t) {
   if (!(k in UP)) return 0;
   const a = pop(seg(t, UP[k], UP[k] + UPDUR));
   const back = k in RET ? eio(seg(t, RET[k], RET[k] + RETDUR)) : 0;
-  const fb = k in FRONT_BACK ? eio(seg(t, FRONT_BACK[k], FRONT_BACK[k] + RETDUR)) : 0;
-  return a * (1 - back) * (1 - fb);
+  return a * (1 - back);
 }
-// front parts while away: further out and faded during the inside view
-const awayE = t => eio(seg(t, T.back, T.back + 1.2)) * (1 - eio(seg(t, T.size - .4, T.size + .2)));
-const awayBolts = t => eio(seg(t, T.back, T.back + 1.2)) * (1 - eio(seg(t, T.close - .4, T.close + .2)));
-// displacement: gear width b and the pack length follow the catalogue table
-function widthAt(t) {
-  const bw = i => 12 + SIZES[i][1] - 70;
-  if (t < SIZE_T[0] || t > T.sizeBack + .7) return B0;
-  let w = B0;
-  for (let i = 0; i < SIZE_T.length; i++) if (t >= SIZE_T[i]) w = lerp(i ? bw(i - 1) : B0, bw(i), eo(seg(t, SIZE_T[i], SIZE_T[i] + .25)));
-  if (t >= T.sizeBack) w = lerp(bw(6), B0, eio(seg(t, T.sizeBack, T.sizeBack + .7)));
-  return w;
+const awayBolts = t => eio(seg(t, T.back, T.back + 1.2));
+// gear angle = integral of the speed keys (teeth/s), tabulated
+const DT = 1 / 240, TURN = new Float64Array(Math.ceil(DUR / DT) + 2);
+{
+  const sp = t => { let i = 0; while (i < SPEED.length - 2 && SPEED[i + 1][0] <= t) i++; const [a, va] = SPEED[i], [b2, vb] = SPEED[i + 1]; return lerp(va, vb, clamp((t - a) / Math.max(1e-6, b2 - a))); };
+  for (let i = 1; i < TURN.length; i++) TURN[i] = TURN[i - 1] + sp((i - .5) * DT) * DT * 2 * Math.PI / Z;
 }
-function sizeIdx(t) { let k = -1; for (let i = 0; i < SIZE_T.length; i++) if (t >= SIZE_T[i]) k = i; return t >= T.sizeBack ? -2 : k; }
-// gear angle: start on T.run, one tooth per beat; slower while the pump closes, still turning at the end
-const TH_ARRIVE_T = T.s1 + 1.1;   // suction oil reaches the gear chamber (port fill, see below)
+const turns = t => { const x = clamp(t, 0, DUR) / DT, i = Math.floor(x); return lerp(TURN[i], TURN[Math.min(i + 1, TURN.length - 1)], x - i); };
 // the first oil-filled gap reaches the mesh (travel 26° → 312°) and is pushed into the pressure port
-const T_OUT = TH_ARRIVE_T + (312 - 26) / (360 / Z * TOOTH_PER_S);
-function turns(t) {
-  const w = 2 * Math.PI / Z * TOOTH_PER_S;
-  const ramp = (a, d) => { const x = t - a; return x <= 0 ? 0 : x < d ? x * x / (2 * d) : x - d / 2; };
-  return w * (ramp(T.run, 1.2) - .55 * ramp(T.close, 1.5));
-}
+const T_OUT = (() => { const goal = turns(TH_ARRIVE_T) + (312 - 26) * Math.PI / 180; for (let t = TH_ARRIVE_T; t < DUR; t += .01) if (turns(t) >= goal) return t; return DUR; })();
+
+// visibility: the unit (aggregate) and the schematic pump cross-fade three times
+const aggK = t => clamp(1 - seg(t, T.swap, T.swap + 2.2) + seg(t, T.aggBack, T.aggBack + 2.3) - seg(t, T.aggOut, T.aggOut + 2.4));
+const schK = t => (1 - aggK(t)) * (1 - .85 * ss(seg(t, T.logo - .2, T.logo + 1.2)));
 
 // ---------- camera ----------
 const camKeys = CAM.map(([t, az, el, dist, tg, fov, shift]) => {
@@ -314,112 +354,120 @@ const camKeys = CAM.map(([t, az, el, dist, tg, fov, shift]) => {
   return [t, [tg[0] + dist * Math.cos(e) * Math.sin(a), tg[1] + dist * Math.sin(e), tg[2] + dist * Math.cos(e) * Math.cos(a), ...tg, fov, shift]];
 });
 const camAt = track(camKeys);
-function setCamera(t) {
+function setCamera(t, ak) {
   const [ex, ey, ez, tx, ty, tz, fov, shift] = camAt(t);
   camera.position.set(ex, ey, ez); camera.fov = fov; camera.lookAt(tx, ty, tz);
   camera.setViewOffset(W, H, shift, 0, W, H); camera.updateProjectionMatrix();
   const dist = Math.hypot(ex - tx, ey - ty, ez - tz);
-  post.dof.focus = dist; post.dof.aper = 900; post.dof.maxCoc = 10;
-  const Az = Math.atan2(ex - tx, ez - tz), la = Az - .9;
-  key.position.set(-500 * Math.cos(la), 600, 500 * Math.sin(la) + 200); key.target.position.set(0, 0, 0);
-  rim.position.set(320 * Math.sin(Az + 2.7), 160, 320 * Math.cos(Az + 2.7)); rim.lookAt(0, 0, 0);
-  top.position.set(0, 400, 0); top.lookAt(0, 0, 0);
+  post.dof.focus = dist; post.dof.aper = lerp(900, 2600, ak); post.dof.maxCoc = 10;
+  const Az = Math.atan2(ex - tx, ez - tz), la = Az - .9, R = lerp(1, 2.4, ak);
+  key.position.set(-500 * R * Math.cos(la), 600 * R, 500 * R * Math.sin(la) + 200 * R); key.target.position.set(0, 0, 0);
+  const ext = lerp(300, 1300, ak);
+  Object.assign(key.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext }); key.shadow.camera.updateProjectionMatrix();
+  rim.position.set(320 * R * Math.sin(Az + 2.7), 160 * R, 320 * R * Math.cos(Az + 2.7)); rim.lookAt(0, 0, 0);
+  rim.width = 300 * R; rim.height = 90 * R; top.width = top.height = 300 * R;
+  top.position.set(0, 400 * R, 0); top.lookAt(0, 0, 0);
 }
 
 // ---------- events for the mixer ----------
 const EV = [];
-EV.push({ t: 0.1, type: 'rise' }, { t: T.title + .2, type: 'title' });
+for (const [k, t] of Object.entries(TL.VO)) EV.push({ t, type: 'vo', id: k });
+EV.push({ t: 0.1, type: 'rise' }, { t: T.swap, type: 'dive' }, { t: T.aggBack, type: 'pull' }, { t: T.aggOut, type: 'dive' });
 for (const k of Object.keys(UP)) EV.push({ t: UP[k], type: 'launch', part: k, pan: clamp(VEC[k][2] / 200, -1, 1) });
 for (const k of Object.keys(RET)) EV.push({ t: +(RET[k] + RETDUR).toFixed(3), type: 'seat', part: k });
-for (const k of Object.keys(FRONT_BACK)) EV.push({ t: +(FRONT_BACK[k] + RETDUR).toFixed(3), type: 'seat', part: k });
-for (let i = 0; i < 6; i++) EV.push({ t: +(TL.LBL.parts.t0 + i * TL.LBL.parts.step).toFixed(3), type: 'label', id: 'part' + i });
-EV.push({ t: T.hush1, type: 'hush' }, { t: T.hush2, type: 'hush' }, { t: T.front, type: 'dive' }, { t: T.run, type: 'run' });
-for (const id of ['drive', 'zones', 's1', 's2', 's3', 'seal', 'pres', 'size', 'formula', 'rot']) EV.push({ t: TL.LBL[id][0], type: 'label', id });
-EV.push({ t: T.s1 - .2, type: 'flow', d: 4.5 }, { t: +T_OUT.toFixed(3), type: 'flow', d: 4.2 }, { t: T.pres + 1.5, type: 'press', d: 3 });
-SIZE_T.forEach((t, i) => EV.push({ t, type: 'size', i }));
-EV.push({ t: T.sizeBack, type: 'sizeBack' }, { t: T.close, type: 'pull' }, { t: T.card, type: 'card' });
+for (const k of ['body', 'gears', 'shaft', 'bush', 'inlet', 'outlet']) EV.push({ t: LBL.parts[k], type: 'label', id: 'p-' + k });
+for (const id of ['pumpAgg', 'motorAgg', 'pumpHyd', 'gd', 'gn', 'circle', 'tri', 'filled', 'outward', 'lines', 'shaftS', 'constV', 'oneDir', 'func',
+  'leave', 'bigger', 'wall', 'notMid', 'meshL', 'engage', 'smaller', 'toSys', 'disp', 'qLbl', 'dbv', 'formula', 'legQ', 'legV', 'legN',
+  'motor7', 'pump7', 'rpm', 'calc1', 'calc2', 'calc3', 'more', 'real1', 'real2', 'real3', 'sum1', 'sum2', 'sum3', 'sumQ', 'sumP']) EV.push({ t: LBL[id][0], type: 'label', id });
+EV.push({ t: T.sym, type: 'morph' }, { t: T.run, type: 'run' }, { t: w3('S3', 1.4), type: 'run' });
+EV.push({ t: T.fillIn, type: 'flow', d: 4.5 }, { t: +T_OUT.toFixed(3), type: 'flow', d: 4.2 }, { t: LBL.circuit[0], type: 'draw' });
+for (const k of ['w1', 'w2', 'w3']) EV.push({ t: P6[k], type: 'weight', id: k });
+EV.push({ t: P6.open, type: 'valve' }, { t: P6.ret, type: 'flow', d: 3 }, { t: LBL.apps[0], type: 'apps' }, { t: T.logo, type: 'card' });
 EV.sort((a, b) => a.t - b.t);
+function w3(k, s) { return TL.w(k, s); }
 window.EV = EV; window.DUR = DUR;
 
 // ---------- frame ----------
+const ACCC = new THREE.Color('#4aa3ff'), WARM = new THREE.Color('#ff9a4a');
+const SCH_MATS = [[M.body, .9], [M.cover, .88], [M.coverF, .9], [M.bush, .72], [M.bushF, .78], [M.rubber, .95]];
 await initOverlay();
 window.render = t => {
-  const w = widthAt(t), dz = (w - B0) / 2;
-  // explode / return positions along z, plus the size offsets
-  for (const k of Object.keys(G)) {
-    const e = layerE(k, t), v = VEC[k] || [0, 0, 0];
-    let z = v[2] * e, y = 0;
-    if (k === 'bolts') z += 80 * awayBolts(t);
-    G[k].position.set(0, y, z);
-  }
-  // sizes: the housing stays the same outside (customer); inside, the gears get wider and the bushings thinner
-  const kb = (BODY_L / 2 - w / 2) / 16;
-  G.rbush.scale.z = G.fbush.scale.z = kb;
-  G.rbush.position.z += -BODY_L / 2 * (1 - kb); G.fbush.position.z += BODY_L / 2 * (1 - kb);
-  for (const g of [gearD, gearN]) { g.userData.gw.scale.z = w / B0; g.userData.pockets.forEach(p => p.o.scale.z = w / B0); g.userData.dot.position.z = w / 2 + .2; }
+  const ak = aggK(t), sk = schK(t);
+  // ---- the unit
+  agg.visible = ak > .005; root.visible = sk > .005;
+  const tankG = t < T.swap + 3 ? ss(seg(t, T.tankGlass, T.tankGlass + 1.2)) : 1;
+  for (const [k, m] of Object.entries(AM)) { m.opacity = ak * (k === 'hdpe' ? lerp(1, .16, tankG) : 1); m.depthWrite = m.opacity > .97; }
+  AM.hdpe.depthWrite = tankG < .05 && ak > .97;
+  const hiP = ss(seg(t, LBL.pumpAgg[0], LBL.pumpAgg[0] + .5)) * (1 - ss(seg(t, T.dive, T.dive + .8))) + ss(seg(t, LBL.pump7[0], LBL.pump7[0] + .5)) * (1 - ss(seg(t, LBL.pump7[1] - .5, LBL.pump7[1])));
+  const hiM = ss(seg(t, LBL.motorAgg[0], LBL.motorAgg[0] + .5)) * (1 - ss(seg(t, T.dive, T.dive + .8))) + ss(seg(t, LBL.motor7[0], LBL.motor7[0] + .5)) * (1 - ss(seg(t, LBL.motor7[1] - .5, LBL.motor7[1])));
+  for (const i of PUMP_IDS) { const m = AMESH[i].material; m.opacity = ak; m.depthWrite = ak > .97; m.emissive.copy(ACCC); m.emissiveIntensity = .28 * hiP; }
+  AM.motor.emissive.copy(WARM); AM.motor.emissiveIntensity = .16 * hiM;
+  for (const m of AMESH) m.castShadow = m.material.opacity > .5;
+  const up = eio(seg(t, T.oilUp, T.oilUp + 1.6)) * (1 - ss(seg(t, T.dive, T.dive + .8)));
+  aOil.visible = up > 0 && ak > .01; aOil.geometry.setDrawRange(0, Math.floor(up * aOil.userData.n / 6) * 6); aOil.material.opacity = .95 * ak;
+
+  // ---- the schematic pump: explode, return, glass
+  for (const k of Object.keys(G)) { const e = layerE(k, t), v = VEC[k] || [0, 0, 0]; G[k].position.set(0, 0, v[2] * e + (k === 'bolts' ? 80 * awayBolts(t) : 0)); }
   const sp = SPREAD * layerE('gears', t);
   gearD.position.y = YD + sp; gearN.position.y = YN - sp;
-  // gear rotation: drive turns clockwise (seen on the shaft), driven counter-clockwise
   const th = turns(t), aD = -th, aN = Math.PI / Z + th, TH_ARRIVE = turns(TH_ARRIVE_T);
   gearD.userData.spin.rotation.z = aD; gearN.userData.spin.rotation.z = aN;
   // oil in the tooth gaps: fills on the suction side, is carried along the wall, darkens and empties into the pressure side
-  const oil = 1 - seg(t, T.hush2 + .8, T.size + .6);
-  const hiGap = seg(t, T.s2, T.s2 + .4) * (1 - seg(t, T.s3 - .2, T.s3 + .3));
-  let carried = null;
+  let lead = null, leadDeg = -1;
   for (const [g, a, mesh0, dir] of [[gearD, aD, -Math.PI / 2, -1], [gearN, aN, Math.PI / 2, 1]]) {
-    g.userData.pockets.forEach((p, i) => {
+    g.userData.pockets.forEach(p => {
       const phi = p.a + a; let s = dir < 0 ? (mesh0 - phi) : (phi - mesh0); s = ((s % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); const deg = s * 180 / Math.PI;
-      // a gap holds oil only if it passed the suction chamber after the suction oil arrived (so the first oil visibly
-      // travels round and reaches the pressure side during step 2 → 3)
       const passed = th - (deg - 26) * Math.PI / 180 - TH_ARRIVE;
       const fill = ss(seg(deg, 10, 42)) * (1 - ss(seg(deg, 312, 342))) * (passed >= 0 ? 1 : 0);
-      p.m.opacity = .97 * fill * oil; p.o.visible = p.m.opacity > .01;
+      p.m.opacity = .97 * fill * sk; p.o.visible = p.m.opacity > .01;
       p.m.color.copy(OIL_LO).lerp(OIL_HI, ss(seg(deg, 150, 215)));
-      if (g === gearD && hiGap > 0 && deg > 120 && deg < 150) carried = phi;
+      if (g === gearD && fill > .5 && deg > leadDeg && deg < 300) { leadDeg = deg; lead = phi; }
     });
   }
-  if (carried !== null) A.gap.position.set(RP * Math.cos(carried), YD + RP * Math.sin(carried), w / 2);
-  // streams
-  const inAmt = seg(t, T.s1 - .4, T.s1 + .8) * (1 - seg(t, T.hush2 - .3, T.hush2 + .3));
-  const outAmt = seg(t, T.s3 - .2, T.s3 + .9) * (1 - seg(t, T.hush2 - .3, T.hush2 + .3));
-  // the 2D arrows carry the flow in the axial view; the 3D streams stay off (read as noise head-on)
-  inPts.visible = outPts.visible = false;
-  if (false && inAmt > 0) stream(inPts, inCurve, N_IN, t, inAmt, .32);
-  if (false && outAmt > 0) stream(outPts, outCurve, N_OUT, t, outAmt, .32);
-  // front parts fade while away; the housing goes see-through for the sizes
-  // glass: from the dive inside to the close the housing, covers and bushings are see-through, the gears stay solid
-  const fb = 1 - awayBolts(t);
-  M.bolt.opacity = fb; M.bolt.depthWrite = fb > .98; G.bolts.visible = fb > .01;
-  const glass = seg(t, T.front - .6, T.front + .6) * (1 - seg(t, T.close, T.close + .8));
-  for (const [m, k] of [[M.body, .9], [M.cover, .88], [M.coverF, .9], [M.bush, .72], [M.bushF, .78], [M.rubber, .95]]) { m.opacity = 1 - k * glass; m.depthWrite = glass < .05; }
-  M.hole.opacity = 1 - glass;
-
-  // ports: grooves appear with the inside view; suction oil from step 1, pressure oil from step 3, flow speed follows the gears
-  const ports = seg(t, T.front + .4, T.run) * (1 - seg(t, T.size + .2, T.size + .8));
-  const fillIn = ss(seg(t, T.s1 - .2, T.s1 + 1.4)), fillOut = ss(seg(t, T_OUT, T_OUT + 1.8));
-  const ph = turns(t) * Z / 6;    // stripes move with the tooth rate
+  if (lead !== null) A.gap.position.set(RP * Math.cos(lead), YD + RP * Math.sin(lead), B0 / 2);
+  M.bolt.opacity = (1 - awayBolts(t)) * sk; G.bolts.visible = M.bolt.opacity > .01;
+  const glass = seg(t, T.front - .6, T.front + .6);
+  for (const [m, k] of SCH_MATS) { m.opacity = (1 - k * glass) * sk; m.depthWrite = glass < .05 && sk > .97; }
+  M.hole.opacity = (1 - glass) * sk;
+  M.gear.opacity = M.shaft.opacity = sk; M.gear.depthWrite = M.shaft.depthWrite = sk > .5;
+  for (const g of [gearD, gearN]) g.userData.dot.material.opacity = sk, g.userData.dot.material.transparent = true;
+  // ports: stubs from the glass phase on; suction oil from take 3, pressure oil when the first gap arrives
+  const ports = seg(t, T.front + .4, T.front + 1.4) * sk;
+  const fillIn = ss(seg(t, T.fillIn, T.fillIn + 1.4)), fillOut = ss(seg(t, T_OUT, T_OUT + 1.8));
+  const ph = th * Z / 6;
+  const meshK = seg(t, LBL.meshL[0], LBL.meshL[0] + .6) * (1 - seg(t, LBL.meshL[1] - .4, LBL.meshL[1]));
+  const dimS = 1 - .75 * meshK;
+  const hiLines = ss(seg(t, LBL.lines[0], LBL.lines[0] + .4)) * (1 - ss(seg(t, LBL.lines[1] - .4, LBL.lines[1])));
   for (const [k, f] of [['in', fillIn], ['out', fillOut]]) {
     const P = PORT[k], vis = ports > .01;
     P.oil.visible = P.ch.visible = P.pipe.visible = vis; if (!vis) continue;
-    const dimS = 1 - .8 * seg(t, T.seal, T.seal + .6) * (1 - seg(t, T.pres - .4, T.pres + .2));   // sealing: focus inside
-    P.pipe.material.opacity = .35 * ports * dimS;
-    P.oil.material.uniforms.uA.value = .95 * ports * (k === 'out' || k === 'in' ? lerp(.3, 1, dimS) : 1); P.oil.material.uniforms.uFill.value = f * 1.02; P.oil.material.uniforms.uPhase.value = ph;
+    P.pipe.material.opacity = lerp(.35, .8, hiLines) * ports * dimS;
+    P.pipe.material.emissive.copy(ACCC); P.pipe.material.emissiveIntensity = .6 * hiLines;
+    P.oil.material.uniforms.uA.value = .95 * ports * lerp(.3, 1, dimS); P.oil.material.uniforms.uFill.value = f * 1.02; P.oil.material.uniforms.uPhase.value = ph;
     P.ch.material.opacity = .9 * ports * (k === 'in' ? ss(seg(f, .7, 1)) : ss(seg(t, T_OUT - .6, T_OUT + .2)));
   }
-  const sealK = seg(t, T.seal + .4, T.seal + 1.2) * (1 - seg(t, T.pres - .3, T.pres + .3));
-  meshBar.visible = sealK > .01; meshBar.material.opacity = sealK * (.75 + .25 * Math.sin(t * 6)); meshBar.scale.z = w / B0;
-  for (const m of [M.bush, M.bushF]) m.opacity = lerp(m.opacity, .72, sealK);
-  const kin = seg(t, T.front, T.run) * (1 - seg(t, T.hush2, T.size + .5));   // inside view: less mirror, more diffuse light
-  inner.intensity = 2.2 * kin; inner.position.set(-120, 140, 260);
-  M.body.metalness = lerp(.75, .35, kin); M.gear.metalness = lerp(.9, .55, kin); M.bush.metalness = lerp(1, .6, kin);
-  M.gear.color.copy(GEAR_C).lerp(GEAR_IN, kin);
+  meshBar.visible = meshK > .01; meshBar.material.opacity = meshK * (.75 + .25 * Math.sin(t * 6)) * sk;
+  for (const m of [M.bush, M.bushF]) m.opacity = lerp(m.opacity, .72 * sk, meshK);
+  const hiShaft = ss(seg(t, LBL.shaftS[0], LBL.shaftS[0] + .4)) * (1 - ss(seg(t, LBL.shaftS[1] - .4, LBL.shaftS[1])))
+    + ss(seg(t, LBL.parts.shaft, LBL.parts.shaft + .4)) * (1 - ss(seg(t, LBL.parts.t1 - .4, LBL.parts.t1)));
+  M.shaft.emissive.copy(ACCC); M.shaft.emissiveIntensity = .5 * hiShaft;
+  const kin = seg(t, T.front, T.front + 1.5);
+  inner.intensity = 2.2 * kin * sk; inner.position.set(-120, 140, 260);
+  M.body.metalness = lerp(.75, .35, kin); M.gear.metalness = M.shaft.metalness = lerp(.9, .55, kin); M.bush.metalness = lerp(1, .6, kin);
+  M.gear.color.copy(GEAR_C).lerp(GEAR_IN, kin); M.shaft.color.copy(M.gear.color);
+  for (const o of [body, ...G.gears.children]) o.traverse(q => { if (q.isMesh) q.castShadow = sk > .5; });
   post.vig.uniforms.fade.value = ss(seg(t, 0, .9));
-  setCamera(t);
+  setCamera(t, ak); scene.updateMatrixWorld();
   if (!NOGL) post.composer.render();
-  drawOverlay(t, camera, { A, W, H, w, sizeIdx: sizeIdx(t), carried: carried !== null });
+  // the housing's front face outline on screen (for the symbol morph)
+  let outl = null;
+  if (t > T.sym - .1 && t < T.sym + 3) {
+    const sh = outline(), pts = sh.getSpacedPoints(64); outl = pts.map(p => { const v = new THREE.Vector3(p.x, p.y, BODY_L / 2); v.applyMatrix4(G.body.matrixWorld); v.project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; });
+  }
+  drawOverlay(t, camera, { A, AA, W, H, outl, lead: lead !== null, th, sk, ak, T_OUT });
 };
 window.TEXTS = () => overlayTexts();
-window.DBG = t => ({ cam: camAt(t).map(v => +v.toFixed(1)) });
+window.DBG = t => ({ cam: camAt(t).map(v => +v.toFixed(1)), T_OUT });
 await document.fonts.ready;
 window.render(Number(Q.get('t') || 0));
 window.READY = true;

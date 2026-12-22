@@ -1,0 +1,3162 @@
+{
+ "S4": {
+  "text": "Das Hydrauliköl wird nun in den Zahnzwischenräumen entlang der Gehäuseinnenwand von der Saugseite zur Druckseite transportiert. Dabei fließt das Öl nicht zwischen den beiden Zahnrädern hindurch, sondern jeweils an deren Außenseiten entlang. Der Zahneingriff in der Mitte trennt die Saugseite weitgehend von der Druckseite und begrenzt den Rückfluss des Hydrauliköls.",
+  "words": [
+   [
+    0.0,
+    0.26,
+    " Das"
+   ],
+   [
+    0.26,
+    1.14,
+    " Hydrauliköl"
+   ],
+   [
+    1.14,
+    1.44,
+    " wird"
+   ],
+   [
+    1.44,
+    1.74,
+    " nun"
+   ],
+   [
+    1.74,
+    1.94,
+    " in"
+   ],
+   [
+    1.94,
+    2.16,
+    " den"
+   ],
+   [
+    2.16,
+    3.36,
+    " Zahnzwischenräumen"
+   ],
+   [
+    3.36,
+    3.76,
+    " entlang"
+   ],
+   [
+    3.76,
+    4.02,
+    " der"
+   ],
+   [
+    4.02,
+    5.12,
+    " Gehäuseinnenwand"
+   ],
+   [
+    5.12,
+    5.44,
+    " von"
+   ],
+   [
+    5.44,
+    5.72,
+    " der"
+   ],
+   [
+    5.72,
+    6.42,
+    " Saugseite"
+   ],
+   [
+    6.42,
+    6.66,
+    " zur"
+   ],
+   [
+    6.66,
+    7.32,
+    " Druckseite"
+   ],
+   [
+    7.32,
+    8.12,
+    " transportiert."
+   ],
+   [
+    8.7,
+    8.88,
+    " Dabei"
+   ],
+   [
+    8.88,
+    9.3,
+    " fließt"
+   ],
+   [
+    9.3,
+    9.44,
+    " das"
+   ],
+   [
+    9.44,
+    9.68,
+    " Öl"
+   ],
+   [
+    9.68,
+    10.02,
+    " nicht"
+   ],
+   [
+    10.02,
+    10.32,
+    " zwischen"
+   ],
+   [
+    10.32,
+    10.54,
+    " den"
+   ],
+   [
+    10.54,
+    10.84,
+    " beiden"
+   ],
+   [
+    10.84,
+    11.44,
+    " Zahnrädern"
+   ],
+   [
+    11.44,
+    12.12,
+    " hindurch,"
+   ],
+   [
+    12.48,
+    12.72,
+    " sondern"
+   ],
+   [
+    12.72,
+    13.26,
+    " jeweils"
+   ],
+   [
+    13.26,
+    13.46,
+    " an"
+   ],
+   [
+    13.46,
+    13.7,
+    " deren"
+   ],
+   [
+    13.7,
+    14.48,
+    " Außenseiten"
+   ],
+   [
+    14.48,
+    14.9,
+    " entlang."
+   ],
+   [
+    15.4,
+    15.64,
+    " Der"
+   ],
+   [
+    15.64,
+    16.4,
+    " Zahneingriff"
+   ],
+   [
+    16.4,
+    16.54,
+    " in"
+   ],
+   [
+    16.54,
+    16.72,
+    " der"
+   ],
+   [
+    16.72,
+    17.02,
+    " Mitte"
+   ],
+   [
+    17.02,
+    17.56,
+    " trennt"
+   ],
+   [
+    17.56,
+    17.76,
+    " die"
+   ],
+   [
+    17.76,
+    18.38,
+    " Saugseite"
+   ],
+   [
+    18.38,
+    19.04,
+    " weitgehend"
+   ],
+   [
+    19.04,
+    19.18,
+    " von"
+   ],
+   [
+    19.18,
+    19.4,
+    " der"
+   ],
+   [
+    19.4,
+    20.06,
+    " Druckseite"
+   ],
+   [
+    20.06,
+    20.58,
+    " und"
+   ],
+   [
+    20.58,
+    21.06,
+    " begrenzt"
+   ],
+   [
+    21.06,
+    21.24,
+    " den"
+   ],
+   [
+    21.24,
+    21.76,
+    " Rückfluss"
+   ],
+   [
+    21.76,
+    21.94,
+    " des"
+   ],
+   [
+    21.94,
+    22.78,
+    " Hydrauliköls."
+   ]
+  ]
+ },
+ "S3": {
+  "text": "Sobald sich die Zahnräder drehen, bewegen sich die Zähne auf der Saugseite aus dem Zahneingriff. Dadurch vergrößert sich der verfügbare Raum und der Druck sinkt. Durch die entstehende Druckdifferenz strömt Hydrauliköl aus dem Tank in die Pumpe und füllt die Zahn-Zwischenräume.",
+  "words": [
+   [
+    0.0,
+    0.56,
+    " Sobald"
+   ],
+   [
+    0.56,
+    0.7,
+    " sich"
+   ],
+   [
+    0.7,
+    0.94,
+    " die"
+   ],
+   [
+    0.94,
+    1.52,
+    " Zahnräder"
+   ],
+   [
+    1.52,
+    2.06,
+    " drehen,"
+   ],
+   [
+    2.22,
+    2.48,
+    " bewegen"
+   ],
+   [
+    2.48,
+    2.72,
+    " sich"
+   ],
+   [
+    2.72,
+    2.98,
+    " die"
+   ],
+   [
+    2.98,
+    3.3,
+    " Zähne"
+   ],
+   [
+    3.3,
+    3.48,
+    " auf"
+   ],
+   [
+    3.48,
+    3.68,
+    " der"
+   ],
+   [
+    3.68,
+    4.42,
+    " Saugseite"
+   ],
+   [
+    4.42,
+    4.64,
+    " aus"
+   ],
+   [
+    4.64,
+    4.92,
+    " dem"
+   ],
+   [
+    4.92,
+    6.02,
+    " Zahneingriff."
+   ],
+   [
+    6.34,
+    6.66,
+    " Dadurch"
+   ],
+   [
+    6.66,
+    7.32,
+    " vergrößert"
+   ],
+   [
+    7.32,
+    7.46,
+    " sich"
+   ],
+   [
+    7.46,
+    7.72,
+    " der"
+   ],
+   [
+    7.72,
+    8.3,
+    " verfügbare"
+   ],
+   [
+    8.3,
+    8.66,
+    " Raum"
+   ],
+   [
+    8.66,
+    9.12,
+    " und"
+   ],
+   [
+    9.12,
+    9.38,
+    " der"
+   ],
+   [
+    9.38,
+    9.64,
+    " Druck"
+   ],
+   [
+    9.64,
+    10.42,
+    " sinkt."
+   ],
+   [
+    10.6,
+    10.8,
+    " Durch"
+   ],
+   [
+    10.8,
+    10.98,
+    " die"
+   ],
+   [
+    10.98,
+    11.52,
+    " entstehende"
+   ],
+   [
+    11.52,
+    12.5,
+    " Druckdifferenz"
+   ],
+   [
+    12.5,
+    12.98,
+    " strömt"
+   ],
+   [
+    12.98,
+    13.74,
+    " Hydrauliköl"
+   ],
+   [
+    13.74,
+    13.94,
+    " aus"
+   ],
+   [
+    13.94,
+    14.2,
+    " dem"
+   ],
+   [
+    14.2,
+    14.46,
+    " Tank"
+   ],
+   [
+    14.46,
+    14.68,
+    " in"
+   ],
+   [
+    14.68,
+    14.9,
+    " die"
+   ],
+   [
+    14.9,
+    15.3,
+    " Pumpe"
+   ],
+   [
+    15.3,
+    15.64,
+    " und"
+   ],
+   [
+    15.64,
+    15.92,
+    " füllt"
+   ],
+   [
+    15.92,
+    16.28,
+    " die"
+   ],
+   [
+    16.28,
+    16.52,
+    " Zahn"
+   ],
+   [
+    16.52,
+    17.18,
+    "-Zwischenräume."
+   ]
+  ]
+ },
+ "S1": {
+  "text": "Die Zahnradpumpe gehört zu den am häufigsten eingesetzten Pumpen in der Hydraulik. Ihre Aufgabe besteht darin, mechanische Antriebsenergie in hydraulische Energie umzuwandeln und Hydrauliköl durch ein System zu fördern. Doch wie funktioniert eine Zahnradpumpe eigentlich?",
+  "words": [
+   [
+    0.0,
+    0.36,
+    " Die"
+   ],
+   [
+    0.36,
+    1.4,
+    " Zahnradpumpe"
+   ],
+   [
+    1.4,
+    1.68,
+    " gehört"
+   ],
+   [
+    1.68,
+    1.92,
+    " zu"
+   ],
+   [
+    1.92,
+    2.04,
+    " den"
+   ],
+   [
+    2.04,
+    2.3,
+    " am"
+   ],
+   [
+    2.3,
+    2.84,
+    " häufigsten"
+   ],
+   [
+    2.84,
+    3.52,
+    " eingesetzten"
+   ],
+   [
+    3.52,
+    3.98,
+    " Pumpen"
+   ],
+   [
+    3.98,
+    4.08,
+    " in"
+   ],
+   [
+    4.08,
+    4.24,
+    " der"
+   ],
+   [
+    4.24,
+    5.1,
+    " Hydraulik."
+   ],
+   [
+    5.52,
+    5.56,
+    " Ihre"
+   ],
+   [
+    5.56,
+    6.06,
+    " Aufgabe"
+   ],
+   [
+    6.06,
+    6.42,
+    " besteht"
+   ],
+   [
+    6.42,
+    7.16,
+    " darin,"
+   ],
+   [
+    7.6,
+    7.82,
+    " mechanische"
+   ],
+   [
+    7.82,
+    8.82,
+    " Antriebsenergie"
+   ],
+   [
+    8.82,
+    9.16,
+    " in"
+   ],
+   [
+    9.16,
+    9.84,
+    " hydraulische"
+   ],
+   [
+    9.84,
+    10.2,
+    " Energie"
+   ],
+   [
+    10.2,
+    10.98,
+    " umzuwandeln"
+   ],
+   [
+    10.98,
+    11.48,
+    " und"
+   ],
+   [
+    11.48,
+    12.3,
+    " Hydrauliköl"
+   ],
+   [
+    12.3,
+    12.68,
+    " durch"
+   ],
+   [
+    12.68,
+    12.88,
+    " ein"
+   ],
+   [
+    12.88,
+    13.24,
+    " System"
+   ],
+   [
+    13.24,
+    13.5,
+    " zu"
+   ],
+   [
+    13.5,
+    13.96,
+    " fördern."
+   ],
+   [
+    14.5,
+    14.78,
+    " Doch"
+   ],
+   [
+    14.78,
+    15.14,
+    " wie"
+   ],
+   [
+    15.14,
+    15.76,
+    " funktioniert"
+   ],
+   [
+    15.76,
+    16.02,
+    " eine"
+   ],
+   [
+    16.02,
+    16.8,
+    " Zahnradpumpe"
+   ],
+   [
+    16.8,
+    17.22,
+    " eigentlich?"
+   ]
+  ]
+ },
+ "S2_5": {
+  "text": "Um hydraulische Systeme in Schaltplänen einheitlich und verständlich darzustellen, werden genormte hydraulische Schaltzeichen verwendet. Eine Hydraulikpumpe wird durch einen Kreis mit einem ausgefüllten, nach außen gerichteten Dreieck dargestellt. Das ausgefüllte Dreieck kennzeichnet ein hydraulisches Bauteil. Seine Ausrichtung nach außen verdeutlicht, dass die Pumpe Hydrauliköl fördert und mechanische Energie in hydraulische Energie umwandelt. Die beiden Anschlusslinien stellen den Saug und den Druckanschluss dar. Die seitlich dargestellte Welle symbolisiert den mechanischen Antrieb der Pumpe. Da die hier betrachtete Zahnradpumpe ein konstantes geometrisches Verdrängungsvolumen besitzt und für eine Förderrichtung ausgelegt ist, wird sie mit diesem einfachen Schaltzeichen dargestellt. Das Schaltzeichen gibt Aufschluss über die Funktion der Pumpe, jedoch nicht unmittelbar über ihre konstruktive Bauart.",
+  "words": [
+   [
+    0.0,
+    0.24,
+    " Um"
+   ],
+   [
+    0.24,
+    0.94,
+    " hydraulische"
+   ],
+   [
+    0.94,
+    1.48,
+    " Systeme"
+   ],
+   [
+    1.48,
+    1.7,
+    " in"
+   ],
+   [
+    1.7,
+    2.46,
+    " Schaltplänen"
+   ],
+   [
+    2.46,
+    3.22,
+    " einheitlich"
+   ],
+   [
+    3.22,
+    3.48,
+    " und"
+   ],
+   [
+    3.48,
+    4.04,
+    " verständlich"
+   ],
+   [
+    4.04,
+    4.94,
+    " darzustellen,"
+   ],
+   [
+    5.2,
+    5.36,
+    " werden"
+   ],
+   [
+    5.36,
+    5.98,
+    " genormte"
+   ],
+   [
+    5.98,
+    6.68,
+    " hydraulische"
+   ],
+   [
+    6.68,
+    7.38,
+    " Schaltzeichen"
+   ],
+   [
+    7.38,
+    8.1,
+    " verwendet."
+   ],
+   [
+    8.62,
+    8.82,
+    " Eine"
+   ],
+   [
+    8.82,
+    9.98,
+    " Hydraulikpumpe"
+   ],
+   [
+    9.98,
+    10.16,
+    " wird"
+   ],
+   [
+    10.16,
+    10.4,
+    " durch"
+   ],
+   [
+    10.4,
+    10.68,
+    " einen"
+   ],
+   [
+    10.68,
+    11.16,
+    " Kreis"
+   ],
+   [
+    11.16,
+    11.32,
+    " mit"
+   ],
+   [
+    11.32,
+    11.58,
+    " einem"
+   ],
+   [
+    11.58,
+    12.56,
+    " ausgefüllten,"
+   ],
+   [
+    12.62,
+    12.86,
+    " nach"
+   ],
+   [
+    12.86,
+    13.26,
+    " außen"
+   ],
+   [
+    13.26,
+    13.82,
+    " gerichteten"
+   ],
+   [
+    13.82,
+    14.32,
+    " Dreieck"
+   ],
+   [
+    14.32,
+    14.96,
+    " dargestellt."
+   ],
+   [
+    15.56,
+    15.8,
+    " Das"
+   ],
+   [
+    15.8,
+    16.48,
+    " ausgefüllte"
+   ],
+   [
+    16.48,
+    17.1,
+    " Dreieck"
+   ],
+   [
+    17.1,
+    17.82,
+    " kennzeichnet"
+   ],
+   [
+    17.82,
+    18.08,
+    " ein"
+   ],
+   [
+    18.08,
+    18.74,
+    " hydraulisches"
+   ],
+   [
+    18.74,
+    19.76,
+    " Bauteil."
+   ],
+   [
+    19.96,
+    20.18,
+    " Seine"
+   ],
+   [
+    20.18,
+    20.76,
+    " Ausrichtung"
+   ],
+   [
+    20.76,
+    21.02,
+    " nach"
+   ],
+   [
+    21.02,
+    21.4,
+    " außen"
+   ],
+   [
+    21.4,
+    22.06,
+    " verdeutlicht,"
+   ],
+   [
+    22.32,
+    22.52,
+    " dass"
+   ],
+   [
+    22.52,
+    22.72,
+    " die"
+   ],
+   [
+    22.72,
+    23.08,
+    " Pumpe"
+   ],
+   [
+    23.08,
+    23.92,
+    " Hydrauliköl"
+   ],
+   [
+    23.92,
+    24.44,
+    " fördert"
+   ],
+   [
+    24.44,
+    24.88,
+    " und"
+   ],
+   [
+    24.88,
+    25.42,
+    " mechanische"
+   ],
+   [
+    25.42,
+    25.96,
+    " Energie"
+   ],
+   [
+    25.96,
+    26.26,
+    " in"
+   ],
+   [
+    26.26,
+    26.88,
+    " hydraulische"
+   ],
+   [
+    26.88,
+    27.3,
+    " Energie"
+   ],
+   [
+    27.3,
+    28.02,
+    " umwandelt."
+   ],
+   [
+    28.02,
+    28.66,
+    " Die"
+   ],
+   [
+    28.66,
+    28.98,
+    " beiden"
+   ],
+   [
+    28.98,
+    30.06,
+    " Anschlusslinien"
+   ],
+   [
+    30.06,
+    30.36,
+    " stellen"
+   ],
+   [
+    30.36,
+    30.68,
+    " den"
+   ],
+   [
+    30.68,
+    31.12,
+    " Saug"
+   ],
+   [
+    31.12,
+    31.36,
+    " und"
+   ],
+   [
+    31.36,
+    31.58,
+    " den"
+   ],
+   [
+    31.58,
+    32.26,
+    " Druckanschluss"
+   ],
+   [
+    32.26,
+    32.62,
+    " dar."
+   ],
+   [
+    33.12,
+    33.36,
+    " Die"
+   ],
+   [
+    33.36,
+    33.82,
+    " seitlich"
+   ],
+   [
+    33.82,
+    34.44,
+    " dargestellte"
+   ],
+   [
+    34.44,
+    35.04,
+    " Welle"
+   ],
+   [
+    35.04,
+    35.74,
+    " symbolisiert"
+   ],
+   [
+    35.74,
+    36.0,
+    " den"
+   ],
+   [
+    36.0,
+    36.74,
+    " mechanischen"
+   ],
+   [
+    36.74,
+    37.18,
+    " Antrieb"
+   ],
+   [
+    37.18,
+    37.42,
+    " der"
+   ],
+   [
+    37.42,
+    37.8,
+    " Pumpe."
+   ],
+   [
+    38.36,
+    38.54,
+    " Da"
+   ],
+   [
+    38.54,
+    38.68,
+    " die"
+   ],
+   [
+    38.68,
+    38.94,
+    " hier"
+   ],
+   [
+    38.94,
+    39.58,
+    " betrachtete"
+   ],
+   [
+    39.58,
+    40.54,
+    " Zahnradpumpe"
+   ],
+   [
+    40.54,
+    40.88,
+    " ein"
+   ],
+   [
+    40.88,
+    41.46,
+    " konstantes"
+   ],
+   [
+    41.46,
+    42.32,
+    " geometrisches"
+   ],
+   [
+    42.32,
+    43.32,
+    " Verdrängungsvolumen"
+   ],
+   [
+    43.32,
+    43.84,
+    " besitzt"
+   ],
+   [
+    43.84,
+    44.16,
+    " und"
+   ],
+   [
+    44.16,
+    44.36,
+    " für"
+   ],
+   [
+    44.36,
+    44.62,
+    " eine"
+   ],
+   [
+    44.62,
+    45.32,
+    " Förderrichtung"
+   ],
+   [
+    45.32,
+    45.84,
+    " ausgelegt"
+   ],
+   [
+    45.84,
+    46.1,
+    " ist,"
+   ],
+   [
+    46.42,
+    46.56,
+    " wird"
+   ],
+   [
+    46.56,
+    46.72,
+    " sie"
+   ],
+   [
+    46.72,
+    47.0,
+    " mit"
+   ],
+   [
+    47.0,
+    47.42,
+    " diesem"
+   ],
+   [
+    47.42,
+    48.04,
+    " einfachen"
+   ],
+   [
+    48.04,
+    48.64,
+    " Schaltzeichen"
+   ],
+   [
+    48.64,
+    49.24,
+    " dargestellt."
+   ],
+   [
+    49.84,
+    50.06,
+    " Das"
+   ],
+   [
+    50.06,
+    50.74,
+    " Schaltzeichen"
+   ],
+   [
+    50.74,
+    51.0,
+    " gibt"
+   ],
+   [
+    51.0,
+    51.54,
+    " Aufschluss"
+   ],
+   [
+    51.54,
+    51.76,
+    " über"
+   ],
+   [
+    51.76,
+    51.92,
+    " die"
+   ],
+   [
+    51.92,
+    52.38,
+    " Funktion"
+   ],
+   [
+    52.38,
+    52.62,
+    " der"
+   ],
+   [
+    52.62,
+    53.18,
+    " Pumpe,"
+   ],
+   [
+    53.36,
+    53.62,
+    " jedoch"
+   ],
+   [
+    53.62,
+    54.02,
+    " nicht"
+   ],
+   [
+    54.02,
+    54.76,
+    " unmittelbar"
+   ],
+   [
+    54.76,
+    54.98,
+    " über"
+   ],
+   [
+    54.98,
+    55.26,
+    " ihre"
+   ],
+   [
+    55.26,
+    56.06,
+    " konstruktive"
+   ],
+   [
+    56.06,
+    56.58,
+    " Bauart."
+   ]
+  ]
+ },
+ "S7": {
+  "text": "Der theoretische Volumenstrom einer Zahnradpumpe lässt sich anhand ihres geometrischen Verdrängungsvolumens und ihrer Antriebsdrehzahl berechnen. Hierfür verwenden wir folgende Formel. Q gleich V mal N. Dabei steht Q für den Volumenstrom, V für das geometrische Verdrängungsvolumen pro Umdrehung und N für die Drehzahl. Betrachten wir hierzu ein Beispiel aus unserem Betrieb. Ein 12 Volt Gleichstrommotor treibt eine Zahnradpumpe mit einem Verdrängungsvolumen von 3,2 Kubikzentimetern pro Umdrehung an. Der Motor besitzt eine Leerlaufdrehzahl von 3000 Umdrehungen pro Minute. Diese entspricht der Drehzahl des Motors ohne Last. Multiplizieren wir diese beiden Werte, erhalten wir einen theoretischen Volumenstrom von 9600 Kubikzentimetern bzw. 9,6 Litern pro Minute. Je höher die Drehzahl oder je größer das Verdrängungsvolumen der Zahnradpumpe ist, desto größer ist der Volumenstrom. Im tatsächlichen Betrieb sinkt die Motordrehzahl mit zunehmender Belastung. In Verbindung mit den internen Leckagen der Zahnradpumpe ergibt sich daher ein geringerer tatsächlicher Volumenstrom als der hier berechnete theoretische Wert.",
+  "words": [
+   [
+    0.0,
+    0.3,
+    " Der"
+   ],
+   [
+    0.3,
+    1.06,
+    " theoretische"
+   ],
+   [
+    1.06,
+    1.88,
+    " Volumenstrom"
+   ],
+   [
+    1.88,
+    2.18,
+    " einer"
+   ],
+   [
+    2.18,
+    3.4,
+    " Zahnradpumpe"
+   ],
+   [
+    3.4,
+    3.64,
+    " lässt"
+   ],
+   [
+    3.64,
+    3.86,
+    " sich"
+   ],
+   [
+    3.86,
+    4.26,
+    " anhand"
+   ],
+   [
+    4.26,
+    4.6,
+    " ihres"
+   ],
+   [
+    4.6,
+    5.34,
+    " geometrischen"
+   ],
+   [
+    5.34,
+    6.66,
+    " Verdrängungsvolumens"
+   ],
+   [
+    6.66,
+    6.92,
+    " und"
+   ],
+   [
+    6.92,
+    7.18,
+    " ihrer"
+   ],
+   [
+    7.18,
+    8.22,
+    " Antriebsdrehzahl"
+   ],
+   [
+    8.22,
+    9.12,
+    " berechnen."
+   ],
+   [
+    9.36,
+    9.78,
+    " Hierfür"
+   ],
+   [
+    9.78,
+    10.14,
+    " verwenden"
+   ],
+   [
+    10.14,
+    10.48,
+    " wir"
+   ],
+   [
+    10.48,
+    10.9,
+    " folgende"
+   ],
+   [
+    10.9,
+    11.78,
+    " Formel."
+   ],
+   [
+    12.18,
+    12.26,
+    " Q"
+   ],
+   [
+    12.26,
+    12.82,
+    " gleich"
+   ],
+   [
+    12.82,
+    13.38,
+    " V"
+   ],
+   [
+    13.38,
+    13.7,
+    " mal"
+   ],
+   [
+    13.7,
+    14.44,
+    " N."
+   ],
+   [
+    14.72,
+    15.0,
+    " Dabei"
+   ],
+   [
+    15.0,
+    15.34,
+    " steht"
+   ],
+   [
+    15.34,
+    15.78,
+    " Q"
+   ],
+   [
+    15.78,
+    15.96,
+    " für"
+   ],
+   [
+    15.96,
+    16.24,
+    " den"
+   ],
+   [
+    16.24,
+    17.08,
+    " Volumenstrom,"
+   ],
+   [
+    17.44,
+    17.86,
+    " V"
+   ],
+   [
+    17.86,
+    18.12,
+    " für"
+   ],
+   [
+    18.12,
+    18.32,
+    " das"
+   ],
+   [
+    18.32,
+    19.04,
+    " geometrische"
+   ],
+   [
+    19.04,
+    20.2,
+    " Verdrängungsvolumen"
+   ],
+   [
+    20.2,
+    20.5,
+    " pro"
+   ],
+   [
+    20.5,
+    21.2,
+    " Umdrehung"
+   ],
+   [
+    21.2,
+    21.76,
+    " und"
+   ],
+   [
+    21.76,
+    22.18,
+    " N"
+   ],
+   [
+    22.18,
+    22.42,
+    " für"
+   ],
+   [
+    22.42,
+    22.62,
+    " die"
+   ],
+   [
+    22.62,
+    23.24,
+    " Drehzahl."
+   ],
+   [
+    23.86,
+    24.24,
+    " Betrachten"
+   ],
+   [
+    24.24,
+    24.44,
+    " wir"
+   ],
+   [
+    24.44,
+    24.92,
+    " hierzu"
+   ],
+   [
+    24.92,
+    25.14,
+    " ein"
+   ],
+   [
+    25.14,
+    25.58,
+    " Beispiel"
+   ],
+   [
+    25.58,
+    25.94,
+    " aus"
+   ],
+   [
+    25.94,
+    26.2,
+    " unserem"
+   ],
+   [
+    26.2,
+    26.76,
+    " Betrieb."
+   ],
+   [
+    26.76,
+    27.48,
+    " Ein"
+   ],
+   [
+    27.48,
+    27.88,
+    " 12"
+   ],
+   [
+    27.88,
+    28.2,
+    " Volt"
+   ],
+   [
+    28.2,
+    29.38,
+    " Gleichstrommotor"
+   ],
+   [
+    29.38,
+    29.72,
+    " treibt"
+   ],
+   [
+    29.72,
+    30.02,
+    " eine"
+   ],
+   [
+    30.02,
+    30.96,
+    " Zahnradpumpe"
+   ],
+   [
+    30.96,
+    31.18,
+    " mit"
+   ],
+   [
+    31.18,
+    31.42,
+    " einem"
+   ],
+   [
+    31.42,
+    32.54,
+    " Verdrängungsvolumen"
+   ],
+   [
+    32.54,
+    32.92,
+    " von"
+   ],
+   [
+    32.92,
+    33.2,
+    " 3"
+   ],
+   [
+    33.2,
+    33.8,
+    ",2"
+   ],
+   [
+    33.8,
+    34.9,
+    " Kubikzentimetern"
+   ],
+   [
+    34.9,
+    35.16,
+    " pro"
+   ],
+   [
+    35.16,
+    35.74,
+    " Umdrehung"
+   ],
+   [
+    35.74,
+    36.08,
+    " an."
+   ],
+   [
+    36.44,
+    36.62,
+    " Der"
+   ],
+   [
+    36.62,
+    37.0,
+    " Motor"
+   ],
+   [
+    37.0,
+    37.48,
+    " besitzt"
+   ],
+   [
+    37.48,
+    37.74,
+    " eine"
+   ],
+   [
+    37.74,
+    38.76,
+    " Leerlaufdrehzahl"
+   ],
+   [
+    38.76,
+    39.1,
+    " von"
+   ],
+   [
+    39.1,
+    39.7,
+    " 3000"
+   ],
+   [
+    39.7,
+    40.44,
+    " Umdrehungen"
+   ],
+   [
+    40.44,
+    40.68,
+    " pro"
+   ],
+   [
+    40.68,
+    41.08,
+    " Minute."
+   ],
+   [
+    41.66,
+    41.94,
+    " Diese"
+   ],
+   [
+    41.94,
+    42.46,
+    " entspricht"
+   ],
+   [
+    42.46,
+    42.68,
+    " der"
+   ],
+   [
+    42.68,
+    43.12,
+    " Drehzahl"
+   ],
+   [
+    43.12,
+    43.44,
+    " des"
+   ],
+   [
+    43.44,
+    43.8,
+    " Motors"
+   ],
+   [
+    43.8,
+    44.32,
+    " ohne"
+   ],
+   [
+    44.32,
+    44.64,
+    " Last."
+   ],
+   [
+    45.26,
+    46.0,
+    " Multiplizieren"
+   ],
+   [
+    46.0,
+    46.2,
+    " wir"
+   ],
+   [
+    46.2,
+    46.44,
+    " diese"
+   ],
+   [
+    46.44,
+    46.74,
+    " beiden"
+   ],
+   [
+    46.74,
+    47.26,
+    " Werte,"
+   ],
+   [
+    47.52,
+    47.76,
+    " erhalten"
+   ],
+   [
+    47.76,
+    48.0,
+    " wir"
+   ],
+   [
+    48.0,
+    48.24,
+    " einen"
+   ],
+   [
+    48.24,
+    48.98,
+    " theoretischen"
+   ],
+   [
+    48.98,
+    49.8,
+    " Volumenstrom"
+   ],
+   [
+    49.8,
+    50.2,
+    " von"
+   ],
+   [
+    50.2,
+    51.46,
+    " 9600"
+   ],
+   [
+    51.46,
+    52.78,
+    " Kubikzentimetern"
+   ],
+   [
+    52.78,
+    53.54,
+    " bzw."
+   ],
+   [
+    54.06,
+    54.2,
+    " 9"
+   ],
+   [
+    54.2,
+    54.78,
+    ",6"
+   ],
+   [
+    54.78,
+    55.24,
+    " Litern"
+   ],
+   [
+    55.24,
+    55.52,
+    " pro"
+   ],
+   [
+    55.52,
+    55.94,
+    " Minute."
+   ],
+   [
+    55.94,
+    56.8,
+    " Je"
+   ],
+   [
+    56.8,
+    57.12,
+    " höher"
+   ],
+   [
+    57.12,
+    57.4,
+    " die"
+   ],
+   [
+    57.4,
+    58.02,
+    " Drehzahl"
+   ],
+   [
+    58.02,
+    58.5,
+    " oder"
+   ],
+   [
+    58.5,
+    58.76,
+    " je"
+   ],
+   [
+    58.76,
+    59.24,
+    " größer"
+   ],
+   [
+    59.24,
+    59.44,
+    " das"
+   ],
+   [
+    59.44,
+    60.36,
+    " Verdrängungsvolumen"
+   ],
+   [
+    60.36,
+    60.58,
+    " der"
+   ],
+   [
+    60.58,
+    61.34,
+    " Zahnradpumpe"
+   ],
+   [
+    61.34,
+    61.72,
+    " ist,"
+   ],
+   [
+    61.92,
+    62.26,
+    " desto"
+   ],
+   [
+    62.26,
+    62.74,
+    " größer"
+   ],
+   [
+    62.74,
+    62.94,
+    " ist"
+   ],
+   [
+    62.94,
+    63.14,
+    " der"
+   ],
+   [
+    63.14,
+    63.88,
+    " Volumenstrom."
+   ],
+   [
+    64.4,
+    64.58,
+    " Im"
+   ],
+   [
+    64.58,
+    65.28,
+    " tatsächlichen"
+   ],
+   [
+    65.28,
+    65.86,
+    " Betrieb"
+   ],
+   [
+    65.86,
+    66.28,
+    " sinkt"
+   ],
+   [
+    66.28,
+    66.5,
+    " die"
+   ],
+   [
+    66.5,
+    67.24,
+    " Motordrehzahl"
+   ],
+   [
+    67.24,
+    67.54,
+    " mit"
+   ],
+   [
+    67.54,
+    68.1,
+    " zunehmender"
+   ],
+   [
+    68.1,
+    68.82,
+    " Belastung."
+   ],
+   [
+    69.12,
+    69.3,
+    " In"
+   ],
+   [
+    69.3,
+    69.7,
+    " Verbindung"
+   ],
+   [
+    69.7,
+    69.9,
+    " mit"
+   ],
+   [
+    69.9,
+    70.16,
+    " den"
+   ],
+   [
+    70.16,
+    70.64,
+    " internen"
+   ],
+   [
+    70.64,
+    71.12,
+    " Leckagen"
+   ],
+   [
+    71.12,
+    71.34,
+    " der"
+   ],
+   [
+    71.34,
+    72.44,
+    " Zahnradpumpe"
+   ],
+   [
+    72.44,
+    72.8,
+    " ergibt"
+   ],
+   [
+    72.8,
+    73.0,
+    " sich"
+   ],
+   [
+    73.0,
+    73.38,
+    " daher"
+   ],
+   [
+    73.38,
+    73.76,
+    " ein"
+   ],
+   [
+    73.76,
+    74.34,
+    " geringerer"
+   ],
+   [
+    74.34,
+    75.1,
+    " tatsächlicher"
+   ],
+   [
+    75.1,
+    75.92,
+    " Volumenstrom"
+   ],
+   [
+    75.92,
+    76.3,
+    " als"
+   ],
+   [
+    76.3,
+    76.48,
+    " der"
+   ],
+   [
+    76.48,
+    76.78,
+    " hier"
+   ],
+   [
+    76.78,
+    77.42,
+    " berechnete"
+   ],
+   [
+    77.42,
+    78.2,
+    " theoretische"
+   ],
+   [
+    78.2,
+    78.5,
+    " Wert."
+   ]
+  ]
+ },
+ "S6": {
+  "text": "Entgegen einer weit verbreiteten Annahme erzeugt eine Zahnradpumpe nicht unmittelbar einen festgelegten Druck, sondern zunächst einen Volumenstrom. Der hydraulische Druck entsteht durch den Widerstand, den das Hydrauliksystem diesem Volumenstrom entgegensetzt. Je größer beispielsweise die Belastung eines Hydraulikzylinders ist, desto höher muss der Druck sein, um diese Belastung zu überwinden. Ein Druckbegrenzungsventil schützt das System vor einem unzulässig hohen Druck, indem es beim Erreichen des eingestellten Druckes einen Rückfluss des Hydrauliköls zum Tank ermöglicht.",
+  "words": [
+   [
+    0.0,
+    0.6,
+    " Entgegen"
+   ],
+   [
+    0.6,
+    0.84,
+    " einer"
+   ],
+   [
+    0.84,
+    1.16,
+    " weit"
+   ],
+   [
+    1.16,
+    1.78,
+    " verbreiteten"
+   ],
+   [
+    1.78,
+    2.58,
+    " Annahme"
+   ],
+   [
+    2.58,
+    3.06,
+    " erzeugt"
+   ],
+   [
+    3.06,
+    3.26,
+    " eine"
+   ],
+   [
+    3.26,
+    4.22,
+    " Zahnradpumpe"
+   ],
+   [
+    4.22,
+    4.54,
+    " nicht"
+   ],
+   [
+    4.54,
+    5.28,
+    " unmittelbar"
+   ],
+   [
+    5.28,
+    5.58,
+    " einen"
+   ],
+   [
+    5.58,
+    6.28,
+    " festgelegten"
+   ],
+   [
+    6.28,
+    6.6,
+    " Druck,"
+   ],
+   [
+    7.18,
+    7.38,
+    " sondern"
+   ],
+   [
+    7.38,
+    7.92,
+    " zunächst"
+   ],
+   [
+    7.92,
+    8.26,
+    " einen"
+   ],
+   [
+    8.26,
+    9.12,
+    " Volumenstrom."
+   ],
+   [
+    9.84,
+    10.0,
+    " Der"
+   ],
+   [
+    10.0,
+    10.6,
+    " hydraulische"
+   ],
+   [
+    10.6,
+    10.96,
+    " Druck"
+   ],
+   [
+    10.96,
+    11.44,
+    " entsteht"
+   ],
+   [
+    11.44,
+    11.64,
+    " durch"
+   ],
+   [
+    11.64,
+    11.94,
+    " den"
+   ],
+   [
+    11.94,
+    12.6,
+    " Widerstand,"
+   ],
+   [
+    12.74,
+    12.8,
+    " den"
+   ],
+   [
+    12.8,
+    13.04,
+    " das"
+   ],
+   [
+    13.04,
+    13.92,
+    " Hydrauliksystem"
+   ],
+   [
+    13.92,
+    14.32,
+    " diesem"
+   ],
+   [
+    14.32,
+    15.12,
+    " Volumenstrom"
+   ],
+   [
+    15.12,
+    15.98,
+    " entgegensetzt."
+   ],
+   [
+    16.6,
+    16.78,
+    " Je"
+   ],
+   [
+    16.78,
+    17.3,
+    " größer"
+   ],
+   [
+    17.3,
+    17.86,
+    " beispielsweise"
+   ],
+   [
+    17.86,
+    18.1,
+    " die"
+   ],
+   [
+    18.1,
+    18.6,
+    " Belastung"
+   ],
+   [
+    18.6,
+    18.8,
+    " eines"
+   ],
+   [
+    18.8,
+    19.78,
+    " Hydraulikzylinders"
+   ],
+   [
+    19.78,
+    20.04,
+    " ist,"
+   ],
+   [
+    20.54,
+    20.8,
+    " desto"
+   ],
+   [
+    20.8,
+    21.12,
+    " höher"
+   ],
+   [
+    21.12,
+    21.32,
+    " muss"
+   ],
+   [
+    21.32,
+    21.56,
+    " der"
+   ],
+   [
+    21.56,
+    21.72,
+    " Druck"
+   ],
+   [
+    21.72,
+    22.06,
+    " sein,"
+   ],
+   [
+    22.36,
+    22.54,
+    " um"
+   ],
+   [
+    22.54,
+    22.82,
+    " diese"
+   ],
+   [
+    22.82,
+    23.38,
+    " Belastung"
+   ],
+   [
+    23.38,
+    23.62,
+    " zu"
+   ],
+   [
+    23.62,
+    24.22,
+    " überwinden."
+   ],
+   [
+    24.86,
+    25.06,
+    " Ein"
+   ],
+   [
+    25.06,
+    26.56,
+    " Druckbegrenzungsventil"
+   ],
+   [
+    26.56,
+    27.0,
+    " schützt"
+   ],
+   [
+    27.0,
+    27.18,
+    " das"
+   ],
+   [
+    27.18,
+    27.56,
+    " System"
+   ],
+   [
+    27.56,
+    27.78,
+    " vor"
+   ],
+   [
+    27.78,
+    28.04,
+    " einem"
+   ],
+   [
+    28.04,
+    28.8,
+    " unzulässig"
+   ],
+   [
+    28.8,
+    29.02,
+    " hohen"
+   ],
+   [
+    29.02,
+    29.32,
+    " Druck,"
+   ],
+   [
+    29.32,
+    29.96,
+    " indem"
+   ],
+   [
+    29.96,
+    30.12,
+    " es"
+   ],
+   [
+    30.12,
+    30.28,
+    " beim"
+   ],
+   [
+    30.28,
+    30.76,
+    " Erreichen"
+   ],
+   [
+    30.76,
+    31.04,
+    " des"
+   ],
+   [
+    31.04,
+    31.68,
+    " eingestellten"
+   ],
+   [
+    31.68,
+    32.34,
+    " Druckes"
+   ],
+   [
+    32.34,
+    32.52,
+    " einen"
+   ],
+   [
+    32.52,
+    33.08,
+    " Rückfluss"
+   ],
+   [
+    33.08,
+    33.26,
+    " des"
+   ],
+   [
+    33.26,
+    34.22,
+    " Hydrauliköls"
+   ],
+   [
+    34.22,
+    34.38,
+    " zum"
+   ],
+   [
+    34.38,
+    34.64,
+    " Tank"
+   ],
+   [
+    34.64,
+    35.26,
+    " ermöglicht."
+   ]
+  ]
+ },
+ "S8": {
+  "text": "Zusammengefasst arbeitet die Zahnradpumpe nach dem Verdrängerprinzip. Hydrauliköl wird angesaugt, in den Zahnzwischenräumen transportiert und auf der Druckseite verdrängt. Der Volumenstrom wird maßgeblich durch das Verdrängungsvolumen der Pumpe und die Drehzahl des Antriebs bestimmt, während der hydraulische Druck durch die Widerstände im System entsteht. Dank ihres einfachen Aufbaus, ihrer kompakten Bauweise und ihrer Robustheit findet die Zahnradpumpe in zahlreichen mobilen und industriellen Hydraulikanwendungen Verwendung.",
+  "words": [
+   [
+    0.0,
+    1.08,
+    " Zusammengefasst"
+   ],
+   [
+    1.08,
+    1.54,
+    " arbeitet"
+   ],
+   [
+    1.54,
+    1.82,
+    " die"
+   ],
+   [
+    1.82,
+    2.58,
+    " Zahnradpumpe"
+   ],
+   [
+    2.58,
+    2.8,
+    " nach"
+   ],
+   [
+    2.8,
+    3.04,
+    " dem"
+   ],
+   [
+    3.04,
+    4.1,
+    " Verdrängerprinzip."
+   ],
+   [
+    4.62,
+    5.26,
+    " Hydrauliköl"
+   ],
+   [
+    5.26,
+    5.5,
+    " wird"
+   ],
+   [
+    5.5,
+    6.44,
+    " angesaugt,"
+   ],
+   [
+    6.6,
+    6.72,
+    " in"
+   ],
+   [
+    6.72,
+    6.96,
+    " den"
+   ],
+   [
+    6.96,
+    7.8,
+    " Zahnzwischenräumen"
+   ],
+   [
+    7.8,
+    8.56,
+    " transportiert"
+   ],
+   [
+    8.56,
+    8.98,
+    " und"
+   ],
+   [
+    8.98,
+    9.2,
+    " auf"
+   ],
+   [
+    9.2,
+    9.44,
+    " der"
+   ],
+   [
+    9.44,
+    10.04,
+    " Druckseite"
+   ],
+   [
+    10.04,
+    10.6,
+    " verdrängt."
+   ],
+   [
+    11.18,
+    11.34,
+    " Der"
+   ],
+   [
+    11.34,
+    12.14,
+    " Volumenstrom"
+   ],
+   [
+    12.14,
+    12.44,
+    " wird"
+   ],
+   [
+    12.44,
+    13.18,
+    " maßgeblich"
+   ],
+   [
+    13.18,
+    13.4,
+    " durch"
+   ],
+   [
+    13.4,
+    13.64,
+    " das"
+   ],
+   [
+    13.64,
+    14.54,
+    " Verdrängungsvolumen"
+   ],
+   [
+    14.54,
+    14.8,
+    " der"
+   ],
+   [
+    14.8,
+    15.24,
+    " Pumpe"
+   ],
+   [
+    15.24,
+    15.52,
+    " und"
+   ],
+   [
+    15.52,
+    15.74,
+    " die"
+   ],
+   [
+    15.74,
+    16.18,
+    " Drehzahl"
+   ],
+   [
+    16.18,
+    16.42,
+    " des"
+   ],
+   [
+    16.42,
+    16.9,
+    " Antriebs"
+   ],
+   [
+    16.9,
+    17.28,
+    " bestimmt,"
+   ],
+   [
+    17.68,
+    17.94,
+    " während"
+   ],
+   [
+    17.94,
+    18.16,
+    " der"
+   ],
+   [
+    18.16,
+    18.72,
+    " hydraulische"
+   ],
+   [
+    18.72,
+    19.04,
+    " Druck"
+   ],
+   [
+    19.04,
+    19.4,
+    " durch"
+   ],
+   [
+    19.4,
+    19.62,
+    " die"
+   ],
+   [
+    19.62,
+    20.2,
+    " Widerstände"
+   ],
+   [
+    20.2,
+    20.36,
+    " im"
+   ],
+   [
+    20.36,
+    20.7,
+    " System"
+   ],
+   [
+    20.7,
+    21.64,
+    " entsteht."
+   ],
+   [
+    21.8,
+    22.0,
+    " Dank"
+   ],
+   [
+    22.0,
+    22.4,
+    " ihres"
+   ],
+   [
+    22.4,
+    23.0,
+    " einfachen"
+   ],
+   [
+    23.0,
+    23.68,
+    " Aufbaus,"
+   ],
+   [
+    23.9,
+    24.08,
+    " ihrer"
+   ],
+   [
+    24.08,
+    24.7,
+    " kompakten"
+   ],
+   [
+    24.7,
+    25.28,
+    " Bauweise"
+   ],
+   [
+    25.28,
+    25.74,
+    " und"
+   ],
+   [
+    25.74,
+    25.96,
+    " ihrer"
+   ],
+   [
+    25.96,
+    26.78,
+    " Robustheit"
+   ],
+   [
+    26.78,
+    27.18,
+    " findet"
+   ],
+   [
+    27.18,
+    27.42,
+    " die"
+   ],
+   [
+    27.42,
+    28.26,
+    " Zahnradpumpe"
+   ],
+   [
+    28.26,
+    28.52,
+    " in"
+   ],
+   [
+    28.52,
+    29.14,
+    " zahlreichen"
+   ],
+   [
+    29.14,
+    29.86,
+    " mobilen"
+   ],
+   [
+    29.86,
+    30.22,
+    " und"
+   ],
+   [
+    30.22,
+    30.92,
+    " industriellen"
+   ],
+   [
+    30.92,
+    32.06,
+    " Hydraulikanwendungen"
+   ],
+   [
+    32.06,
+    32.62,
+    " Verwendung."
+   ]
+  ]
+ },
+ "S5": {
+  "text": "Auf der Druckseite greifen die Zähne wieder ineinander. Dadurch verkleinert sich der verfügbare Raum zwischen den Zähnen. Das Hydrauliköl wird aus den Zahn-Zwischenräumen verdrängt und über den Druckanschluss in das Hydrauliksystem gefördert. Dieser Vorgang wiederholt sich kontinuierlich, solange die Zahnräder angetrieben werden. Eine Zahnradpumpe zählt daher zur Gruppe der Verdrängerpumpen.",
+  "words": [
+   [
+    0.0,
+    0.24,
+    " Auf"
+   ],
+   [
+    0.24,
+    0.44,
+    " der"
+   ],
+   [
+    0.44,
+    1.16,
+    " Druckseite"
+   ],
+   [
+    1.16,
+    1.58,
+    " greifen"
+   ],
+   [
+    1.58,
+    1.82,
+    " die"
+   ],
+   [
+    1.82,
+    2.16,
+    " Zähne"
+   ],
+   [
+    2.16,
+    2.46,
+    " wieder"
+   ],
+   [
+    2.46,
+    3.2,
+    " ineinander."
+   ],
+   [
+    3.78,
+    4.14,
+    " Dadurch"
+   ],
+   [
+    4.14,
+    4.76,
+    " verkleinert"
+   ],
+   [
+    4.76,
+    4.94,
+    " sich"
+   ],
+   [
+    4.94,
+    5.18,
+    " der"
+   ],
+   [
+    5.18,
+    5.7,
+    " verfügbare"
+   ],
+   [
+    5.7,
+    6.08,
+    " Raum"
+   ],
+   [
+    6.08,
+    6.44,
+    " zwischen"
+   ],
+   [
+    6.44,
+    6.74,
+    " den"
+   ],
+   [
+    6.74,
+    7.18,
+    " Zähnen."
+   ],
+   [
+    7.82,
+    7.92,
+    " Das"
+   ],
+   [
+    7.92,
+    8.76,
+    " Hydrauliköl"
+   ],
+   [
+    8.76,
+    8.98,
+    " wird"
+   ],
+   [
+    8.98,
+    9.2,
+    " aus"
+   ],
+   [
+    9.2,
+    9.38,
+    " den"
+   ],
+   [
+    9.38,
+    9.72,
+    " Zahn"
+   ],
+   [
+    9.72,
+    10.34,
+    "-Zwischenräumen"
+   ],
+   [
+    10.34,
+    10.84,
+    " verdrängt"
+   ],
+   [
+    10.84,
+    11.38,
+    " und"
+   ],
+   [
+    11.38,
+    11.6,
+    " über"
+   ],
+   [
+    11.6,
+    11.78,
+    " den"
+   ],
+   [
+    11.78,
+    12.54,
+    " Druckanschluss"
+   ],
+   [
+    12.54,
+    12.78,
+    " in"
+   ],
+   [
+    12.78,
+    12.92,
+    " das"
+   ],
+   [
+    12.92,
+    13.78,
+    " Hydrauliksystem"
+   ],
+   [
+    13.78,
+    14.34,
+    " gefördert."
+   ],
+   [
+    15.16,
+    15.34,
+    " Dieser"
+   ],
+   [
+    15.34,
+    15.86,
+    " Vorgang"
+   ],
+   [
+    15.86,
+    16.34,
+    " wiederholt"
+   ],
+   [
+    16.34,
+    16.68,
+    " sich"
+   ],
+   [
+    16.68,
+    17.66,
+    " kontinuierlich,"
+   ],
+   [
+    17.86,
+    18.18,
+    " solange"
+   ],
+   [
+    18.18,
+    18.46,
+    " die"
+   ],
+   [
+    18.46,
+    19.0,
+    " Zahnräder"
+   ],
+   [
+    19.0,
+    19.5,
+    " angetrieben"
+   ],
+   [
+    19.5,
+    19.84,
+    " werden."
+   ],
+   [
+    20.56,
+    20.78,
+    " Eine"
+   ],
+   [
+    20.78,
+    21.92,
+    " Zahnradpumpe"
+   ],
+   [
+    21.92,
+    22.16,
+    " zählt"
+   ],
+   [
+    22.16,
+    22.58,
+    " daher"
+   ],
+   [
+    22.58,
+    22.8,
+    " zur"
+   ],
+   [
+    22.8,
+    23.22,
+    " Gruppe"
+   ],
+   [
+    23.22,
+    23.48,
+    " der"
+   ],
+   [
+    23.48,
+    24.46,
+    " Verdrängerpumpen."
+   ]
+  ]
+ },
+ "S2": {
+  "text": "Eine Außenzahnradpumpe besteht im Wesentlichen aus einem Pumpengehäuse, zwei ineinandergreifenden Zahnrädern, einer Antriebswelle, Lagerungen, sowie einem Saug und einem Druckanschluss. Eines der beiden Zahnräder wird über die Antriebswelle beispielsweise von einem Elektromotor angetrieben. Durch den Zahneingriff wird das zweite Zahnrad in die entgegengesetzte Drehrichtung versetzt.",
+  "words": [
+   [
+    0.0,
+    0.34,
+    " Eine"
+   ],
+   [
+    0.34,
+    1.88,
+    " Außenzahnradpumpe"
+   ],
+   [
+    1.88,
+    2.18,
+    " besteht"
+   ],
+   [
+    2.18,
+    2.48,
+    " im"
+   ],
+   [
+    2.48,
+    3.08,
+    " Wesentlichen"
+   ],
+   [
+    3.08,
+    3.32,
+    " aus"
+   ],
+   [
+    3.32,
+    3.54,
+    " einem"
+   ],
+   [
+    3.54,
+    4.66,
+    " Pumpengehäuse,"
+   ],
+   [
+    4.9,
+    5.22,
+    " zwei"
+   ],
+   [
+    5.22,
+    6.26,
+    " ineinandergreifenden"
+   ],
+   [
+    6.26,
+    6.98,
+    " Zahnrädern,"
+   ],
+   [
+    7.52,
+    7.72,
+    " einer"
+   ],
+   [
+    7.72,
+    8.72,
+    " Antriebswelle,"
+   ],
+   [
+    9.08,
+    9.72,
+    " Lagerungen,"
+   ],
+   [
+    10.16,
+    10.28,
+    " sowie"
+   ],
+   [
+    10.28,
+    10.56,
+    " einem"
+   ],
+   [
+    10.56,
+    11.04,
+    " Saug"
+   ],
+   [
+    11.04,
+    11.32,
+    " und"
+   ],
+   [
+    11.32,
+    11.5,
+    " einem"
+   ],
+   [
+    11.5,
+    12.32,
+    " Druckanschluss."
+   ],
+   [
+    13.26,
+    13.48,
+    " Eines"
+   ],
+   [
+    13.48,
+    13.62,
+    " der"
+   ],
+   [
+    13.62,
+    13.94,
+    " beiden"
+   ],
+   [
+    13.94,
+    14.78,
+    " Zahnräder"
+   ],
+   [
+    14.78,
+    15.0,
+    " wird"
+   ],
+   [
+    15.0,
+    15.2,
+    " über"
+   ],
+   [
+    15.2,
+    15.46,
+    " die"
+   ],
+   [
+    15.46,
+    16.22,
+    " Antriebswelle"
+   ],
+   [
+    16.22,
+    16.96,
+    " beispielsweise"
+   ],
+   [
+    16.96,
+    17.18,
+    " von"
+   ],
+   [
+    17.18,
+    17.4,
+    " einem"
+   ],
+   [
+    17.4,
+    18.24,
+    " Elektromotor"
+   ],
+   [
+    18.24,
+    18.8,
+    " angetrieben."
+   ],
+   [
+    19.46,
+    19.66,
+    " Durch"
+   ],
+   [
+    19.66,
+    19.96,
+    " den"
+   ],
+   [
+    19.96,
+    20.86,
+    " Zahneingriff"
+   ],
+   [
+    20.86,
+    21.06,
+    " wird"
+   ],
+   [
+    21.06,
+    21.3,
+    " das"
+   ],
+   [
+    21.3,
+    21.7,
+    " zweite"
+   ],
+   [
+    21.7,
+    22.32,
+    " Zahnrad"
+   ],
+   [
+    22.32,
+    22.56,
+    " in"
+   ],
+   [
+    22.56,
+    22.78,
+    " die"
+   ],
+   [
+    22.78,
+    23.62,
+    " entgegengesetzte"
+   ],
+   [
+    23.62,
+    24.14,
+    " Drehrichtung"
+   ],
+   [
+    24.14,
+    24.6,
+    " versetzt."
+   ]
+  ]
+ }
+}
