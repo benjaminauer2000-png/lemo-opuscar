@@ -1,0 +1,207 @@
+SPRECHERSKRIPT · Der 12-Volt-Gleichstrommotor
+AUER Hydraulics · interne Schulung
+
+Hinweise zur Aufnahme
+- Bitte pro Szene eine Datei: S01.mp3 bis S14.mp3 (auch WAV möglich). Eine einzige durchgehende Datei geht ebenfalls.
+- Die Zeilen mit === und die Dateinamen werden nicht gesprochen.
+- Zahlen und Formeln sind so ausgeschrieben, wie sie klingen sollen.
+- Nach jedem Absatz kurz Luft lassen. In Szene 2 nach jedem Bauteil eine kleine Pause.
+
+
+=== S01 · Einführung ===
+
+Damit eine Zahnradpumpe Hydrauliköl fördern kann, benötigt sie einen mechanischen Antrieb.
+
+Bei vielen unserer Hydraulikaggregate übernimmt diese Aufgabe ein Zwölf-Volt-Gleichstrommotor.
+
+Er wandelt elektrische Energie in mechanische Rotationsenergie um und überträgt diese über seine Antriebswelle auf die Zahnradpumpe.
+
+Doch wie entsteht diese Drehbewegung und aus welchen Bauteilen besteht ein Gleichstrommotor?
+
+
+=== S02 · Aufbau des Gleichstrommotors ===
+
+Ein konventioneller Gleichstrommotor mit Kohlebürsten besteht im Wesentlichen aus folgenden Bauteilen:
+
+Motorgehäuse.
+Stator.
+Rotor, auch Anker genannt.
+Ankerwicklungen.
+Kommutator, auch Kollektor genannt.
+Kohlebürsten.
+Bürstenhalter und Druckfedern.
+Lagerungen.
+Antriebswelle.
+Elektrische Anschlüsse.
+
+Jedes dieser Bauteile übernimmt eine bestimmte Aufgabe bei der Umwandlung von elektrischer Energie in eine Drehbewegung.
+
+
+=== S03 · Der Stator ===
+
+Der Stator ist der feststehende Teil des Elektromotors.
+
+Seine Aufgabe besteht darin, ein Magnetfeld zu erzeugen, innerhalb dessen sich der Rotor bewegen kann.
+
+Je nach Bauart des Gleichstrommotors wird dieses Magnetfeld entweder durch Permanentmagnete oder durch elektrisch bestromte Feldwicklungen erzeugt.
+
+Der Stator selbst dreht sich während des Betriebs nicht.
+
+
+=== S04 · Der Rotor und seine Wicklungen ===
+
+Der Rotor ist der drehbare Teil des Elektromotors. Er besteht bei dieser Motorbauart unter anderem aus einem Eisenkern, mehreren Kupferwicklungen und einer Welle.
+
+Sobald elektrischer Strom durch die Kupferwicklungen fließt, entsteht ein Magnetfeld.
+
+Dieses Magnetfeld wirkt mit dem Magnetfeld des Stators zusammen. Dabei entstehen elektromagnetische Kräfte, die ein Drehmoment auf den Rotor ausüben und ihn in Bewegung versetzen.
+
+Über die Motorwelle wird diese Drehbewegung anschließend an die Zahnradpumpe übertragen.
+
+
+=== S05 · Die Kohlebürsten ===
+
+Damit elektrischer Strom zu den rotierenden Ankerwicklungen gelangen kann, werden sogenannte Kohlebürsten verwendet.
+
+Diese bestehen hauptsächlich aus kohlenstoffhaltigen, elektrisch leitfähigen Werkstoffen.
+
+Die Kohlebürsten befinden sich in feststehenden Bürstenhaltern und werden mithilfe von Federn gegen den rotierenden Kommutator gedrückt.
+
+Dadurch bleibt der elektrische Kontakt auch während der Drehbewegung des Motors bestehen.
+
+Da die Kohlebürsten kontinuierlich über die Oberfläche des Kommutators gleiten, unterliegen sie einem mechanischen und elektrischen Verschleiß.
+
+Bei stark verschlissenen Kohlebürsten kann der elektrische Kontakt beeinträchtigt werden, wodurch der Motor an Leistung verliert oder vollständig ausfällt.
+
+
+=== S06 · Der Kommutator ===
+
+Der Kommutator, auch Kollektor genannt, befindet sich auf der Rotorwelle.
+
+Er besteht aus mehreren elektrisch voneinander isolierten Kupfersegmenten, die mit den Ankerwicklungen verbunden sind.
+
+Während sich der Rotor dreht, kommen die Kohlebürsten nacheinander mit unterschiedlichen Segmenten des Kommutators in Kontakt.
+
+Dadurch verändert sich die Stromrichtung in den jeweils beteiligten Rotorwicklungen.
+
+Dieser Vorgang wird als Kommutierung bezeichnet.
+
+Die Kommutierung sorgt dafür, dass sich die magnetischen Kräfte während der Drehung so verändern, dass weiterhin ein Drehmoment in der gewünschten Drehrichtung entsteht.
+
+Ohne diese Umschaltung wäre keine kontinuierliche Drehbewegung möglich.
+
+
+=== S07 · Die Entstehung der Drehbewegung ===
+
+Fassen wir die einzelnen Vorgänge zusammen.
+
+Sobald eine Gleichspannung von zwölf Volt am Motor anliegt, fließt elektrischer Strom über die Kohlebürsten und den Kommutator in die Ankerwicklungen.
+
+In den Wicklungen entsteht ein Magnetfeld, das mit dem Magnetfeld des Stators zusammenwirkt.
+
+Die dabei entstehenden elektromagnetischen Kräfte erzeugen ein Drehmoment und versetzen den Rotor in Bewegung.
+
+Während der Drehung schaltet der Kommutator die Bestromung der Wicklungen kontinuierlich um.
+
+Auf diese Weise wird elektrische Energie in mechanische Energie umgewandelt.
+
+
+=== S08 · Das elektrische Schaltzeichen ===
+
+Auch Elektromotoren werden in technischen Schaltplänen durch entsprechende Schaltzeichen dargestellt.
+
+Eine vereinfachte Darstellung eines Elektromotors besteht aus einem Kreis mit dem Buchstaben M.
+
+Eine zusätzliche Kennzeichnung kann darüber informieren, dass es sich um einen Gleichstrommotor handelt und mit welcher Spannung dieser betrieben wird.
+
+In unserem Beispiel beträgt die Versorgungsspannung zwölf Volt Gleichspannung, international auch als zwölf Volt D C bezeichnet.
+
+
+=== S09 · Elektrische Leistung und Stromaufnahme ===
+
+Eine Besonderheit leistungsstarker Zwölf-Volt-Gleichstrommotoren ist ihre hohe Stromaufnahme.
+
+Die elektrische Aufnahmeleistung lässt sich mit folgender Formel berechnen:
+
+P gleich U mal I.
+
+Dabei steht P für die elektrische Leistung in Watt, U für die Spannung in Volt und I für die Stromstärke in Ampere.
+
+Um die Stromaufnahme zu berechnen, können wir die Formel umstellen:
+
+I gleich P geteilt durch U.
+
+Nehmen wir als Beispiel eine elektrische Aufnahmeleistung von zweitausend Watt bei einer Versorgungsspannung von zwölf Volt.
+
+I gleich zweitausend Watt geteilt durch zwölf Volt.
+
+I ist ungefähr einhundertsechsundsechzig Komma sieben Ampere.
+
+Der Motor würde bei diesem Betriebspunkt also rund einhundertsiebenundsechzig Ampere aufnehmen.
+
+Da bei einem Elektromotor unter anderem durch elektrische Widerstände und Reibung Energieverluste entstehen, ist die abgegebene mechanische Leistung geringer als die aufgenommene elektrische Leistung.
+
+Um eine mechanische Leistung von zwei Kilowatt zu erreichen, wäre deshalb eine entsprechend höhere Stromaufnahme erforderlich.
+
+
+=== S10 · Leerlaufdrehzahl und Verhalten unter Last ===
+
+Unser Zwölf-Volt-Gleichstrommotor besitzt eine Leerlaufdrehzahl von dreitausend Umdrehungen pro Minute.
+
+Die Leerlaufdrehzahl bezeichnet die Drehzahl des Motors ohne äußere mechanische Belastung.
+
+Sobald der Motor eine Zahnradpumpe antreibt, muss er ein bestimmtes Drehmoment aufbringen.
+
+Steigt der hydraulische Druck im System, benötigt die Zahnradpumpe ein höheres Antriebsdrehmoment.
+
+Der Elektromotor wird stärker belastet, seine Stromaufnahme steigt und seine Drehzahl sinkt typischerweise.
+
+Da der Volumenstrom der Zahnradpumpe unmittelbar von der Drehzahl abhängt, verringert sich dadurch auch die geförderte Ölmenge.
+
+Dieser Zusammenhang ist besonders wichtig bei der Auslegung eines Hydraulikaggregats.
+
+
+=== S11 · Einschaltdauer und Wärmeentwicklung ===
+
+Während des Betriebs entstehen innerhalb des Elektromotors Energieverluste, die größtenteils in Form von Wärme abgegeben werden.
+
+Insbesondere bei hohen Stromstärken können sich die Wicklungen und weitere Motorbauteile stark erwärmen.
+
+Viele Gleichstrommotoren für hydraulische Kompaktaggregate sind deshalb nicht für einen unbegrenzten Dauerbetrieb ausgelegt.
+
+Stattdessen werden sie beispielsweise für Kurzzeitbetrieb oder periodischen Aussetzbetrieb konstruiert.
+
+Bei der Auswahl und Verwendung eines Motors müssen daher die vom Hersteller vorgegebene Betriebsart und die zulässige Einschaltdauer berücksichtigt werden.
+
+Eine Überschreitung dieser Vorgaben kann zu einer Überhitzung und dauerhaften Beschädigung des Motors führen.
+
+
+=== S12 · Elektrische Gefahren ===
+
+Obwohl der Motor lediglich mit einer Spannung von zwölf Volt betrieben wird, dürfen die elektrischen Gefahren nicht unterschätzt werden.
+
+Aufgrund der hohen möglichen Stromstärken können Kurzschlüsse, ungeeignete Leitungen oder mangelhafte elektrische Verbindungen zu starker Wärmeentwicklung, Verbrennungen und Bränden führen.
+
+Deshalb müssen elektrische Leitungen, Schaltgeräte und Absicherungen für die zu erwartenden Belastungen ausgelegt sein.
+
+Vor Arbeiten am Hydraulikaggregat muss die elektrische Energieversorgung sicher getrennt und das Hydrauliksystem in einen sicheren Zustand versetzt werden.
+
+
+=== S13 · Zusammenspiel von Motor und Zahnradpumpe ===
+
+Der Elektromotor und die Zahnradpumpe bilden gemeinsam die Antriebseinheit eines elektrisch betriebenen Hydraulikaggregats.
+
+Der Motor wandelt elektrische Energie in mechanische Energie um. Die Zahnradpumpe wandelt diese mechanische Energie anschließend in hydraulische Energie um.
+
+Die Drehzahl des Motors beeinflusst dabei den Volumenstrom der Pumpe, während der hydraulische Druck das erforderliche Antriebsdrehmoment und damit auch die Belastung des Motors beeinflusst.
+
+
+=== S14 · Zusammenfassung ===
+
+Der Gleichstrommotor erzeugt durch das Zusammenwirken elektromagnetischer Felder eine Drehbewegung.
+
+Kohlebürsten und Kommutator stellen dabei die Stromversorgung und die kontinuierliche Umschaltung der Rotorwicklungen sicher.
+
+Die tatsächliche Drehzahl, Stromaufnahme und Wärmeentwicklung hängen maßgeblich von der Belastung des Motors ab.
+
+In Verbindung mit der Zahnradpumpe bildet der Gleichstrommotor die Grundlage für den Betrieb unserer hydraulischen Kompaktaggregate.

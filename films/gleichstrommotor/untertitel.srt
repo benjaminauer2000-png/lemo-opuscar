@@ -1,0 +1,531 @@
+1
+00:00:02,200 --> 00:00:08,220
+Damit eine Zahnradpumpe Hydrauliköl fördern kann, benötigt sie einen mechanischen Antrieb.
+
+2
+00:00:08,420 --> 00:00:14,449
+Bei vielen unserer Hydraulikaggregate übernimmt diese Aufgabe ein Zwölf-Volt-Gleichstrommotor.
+
+3
+00:00:14,649 --> 00:00:18,420
+Er wandelt elektrische Energie in mechanische Rotationsenergie um
+
+4
+00:00:18,420 --> 00:00:22,849
+und überträgt diese über seine Antriebswelle auf die Zahnradpumpe.
+
+5
+00:00:23,049 --> 00:00:28,963
+Doch wie entsteht diese Drehbewegung und aus welchen Bauteilen besteht ein Gleichstrommotor?
+
+6
+00:00:30,010 --> 00:00:33,096
+Ein konventioneller Gleichstrommotor mit Kohlebürsten
+
+7
+00:00:33,096 --> 00:00:36,496
+besteht im Wesentlichen aus folgenden Bauteilen:
+
+8
+00:00:36,696 --> 00:00:37,996
+Motorgehäuse.
+
+9
+00:00:38,046 --> 00:00:39,003
+Stator.
+
+10
+00:00:39,053 --> 00:00:41,316
+Rotor, auch Anker genannt.
+
+11
+00:00:41,366 --> 00:00:42,837
+Ankerwicklungen.
+
+12
+00:00:42,887 --> 00:00:45,664
+Kommutator, auch Kollektor genannt.
+
+13
+00:00:45,714 --> 00:00:47,014
+Kohlebürsten.
+
+14
+00:00:47,064 --> 00:00:49,336
+Bürstenhalter und Druckfedern.
+
+15
+00:00:49,386 --> 00:00:50,571
+Lagerungen.
+
+16
+00:00:50,621 --> 00:00:51,979
+Antriebswelle.
+
+17
+00:00:52,029 --> 00:00:54,000
+Elektrische Anschlüsse.
+
+18
+00:00:54,200 --> 00:00:57,571
+Jedes dieser Bauteile übernimmt eine bestimmte Aufgabe bei
+
+19
+00:00:57,571 --> 00:01:01,714
+der Umwandlung von elektrischer Energie in eine Drehbewegung.
+
+20
+00:01:02,760 --> 00:01:06,560
+Der Stator ist der feststehende Teil des Elektromotors.
+
+21
+00:01:06,760 --> 00:01:10,407
+Seine Aufgabe besteht darin, ein Magnetfeld zu erzeugen,
+
+22
+00:01:10,457 --> 00:01:13,686
+innerhalb dessen sich der Rotor bewegen kann.
+
+23
+00:01:13,886 --> 00:01:18,171
+Je nach Bauart des Gleichstrommotors wird dieses Magnetfeld entweder durch
+
+24
+00:01:18,171 --> 00:01:22,943
+Permanentmagnete oder durch elektrisch bestromte Feldwicklungen erzeugt.
+
+25
+00:01:23,143 --> 00:01:27,000
+Der Stator selbst dreht sich während des Betriebs nicht.
+
+26
+00:01:28,050 --> 00:01:31,464
+Der Rotor ist der drehbare Teil des Elektromotors.
+
+27
+00:01:31,514 --> 00:01:35,627
+Er besteht bei dieser Motorbauart unter anderem aus einem Eisenkern,
+
+28
+00:01:35,677 --> 00:01:38,734
+mehreren Kupferwicklungen und einer Welle.
+
+29
+00:01:38,934 --> 00:01:44,669
+Sobald elektrischer Strom durch die Kupferwicklungen fließt, entsteht ein Magnetfeld.
+
+30
+00:01:44,869 --> 00:01:49,083
+Dieses Magnetfeld wirkt mit dem Magnetfeld des Stators zusammen.
+
+31
+00:01:49,133 --> 00:01:51,760
+Dabei entstehen elektromagnetische Kräfte,
+
+32
+00:01:51,810 --> 00:01:56,524
+die ein Drehmoment auf den Rotor ausüben und ihn in Bewegung versetzen.
+
+33
+00:01:56,724 --> 00:02:02,410
+Über die Motorwelle wird diese Drehbewegung anschließend an die Zahnradpumpe übertragen.
+
+34
+00:02:03,460 --> 00:02:07,916
+Damit elektrischer Strom zu den rotierenden Ankerwicklungen gelangen kann,
+
+35
+00:02:07,966 --> 00:02:10,966
+werden sogenannte Kohlebürsten verwendet.
+
+36
+00:02:11,166 --> 00:02:17,129
+Diese bestehen hauptsächlich aus kohlenstoffhaltigen, elektrisch leitfähigen Werkstoffen.
+
+37
+00:02:17,329 --> 00:02:21,157
+Die Kohlebürsten befinden sich in feststehenden Bürstenhaltern und
+
+38
+00:02:21,157 --> 00:02:25,757
+werden mithilfe von Federn gegen den rotierenden Kommutator gedrückt.
+
+39
+00:02:25,957 --> 00:02:31,700
+Dadurch bleibt der elektrische Kontakt auch während der Drehbewegung des Motors bestehen.
+
+40
+00:02:31,900 --> 00:02:36,641
+Da die Kohlebürsten kontinuierlich über die Oberfläche des Kommutators gleiten,
+
+41
+00:02:36,691 --> 00:02:40,949
+unterliegen sie einem mechanischen und elektrischen Verschleiß.
+
+42
+00:02:41,149 --> 00:02:46,461
+Bei stark verschlissenen Kohlebürsten kann der elektrische Kontakt beeinträchtigt werden,
+
+43
+00:02:46,511 --> 00:02:50,883
+wodurch der Motor an Leistung verliert oder vollständig ausfällt.
+
+44
+00:02:51,930 --> 00:02:57,199
+Der Kommutator, auch Kollektor genannt, befindet sich auf der Rotorwelle.
+
+45
+00:02:57,399 --> 00:03:01,854
+Er besteht aus mehreren elektrisch voneinander isolierten Kupfersegmenten,
+
+46
+00:03:01,904 --> 00:03:05,019
+die mit den Ankerwicklungen verbunden sind.
+
+47
+00:03:05,219 --> 00:03:07,103
+Während sich der Rotor dreht,
+
+48
+00:03:07,153 --> 00:03:13,296
+kommen die Kohlebürsten nacheinander mit unterschiedlichen Segmenten des Kommutators in Kontakt.
+
+49
+00:03:13,496 --> 00:03:18,953
+Dadurch verändert sich die Stromrichtung in den jeweils beteiligten Rotorwicklungen.
+
+50
+00:03:19,153 --> 00:03:22,553
+Dieser Vorgang wird als Kommutierung bezeichnet.
+
+51
+00:03:22,753 --> 00:03:24,637
+Die Kommutierung sorgt dafür,
+
+52
+00:03:24,687 --> 00:03:28,743
+dass sich die magnetischen Kräfte während der Drehung so verändern,
+
+53
+00:03:28,793 --> 00:03:33,507
+dass weiterhin ein Drehmoment in der gewünschten Drehrichtung entsteht.
+
+54
+00:03:33,707 --> 00:03:38,421
+Ohne diese Umschaltung wäre keine kontinuierliche Drehbewegung möglich.
+
+55
+00:03:40,070 --> 00:03:43,184
+Fassen wir die einzelnen Vorgänge zusammen.
+
+56
+00:03:43,384 --> 00:03:46,983
+Sobald eine Gleichspannung von zwölf Volt am Motor anliegt,
+
+57
+00:03:47,033 --> 00:03:52,833
+fließt elektrischer Strom über die Kohlebürsten und den Kommutator in die Ankerwicklungen.
+
+58
+00:03:53,033 --> 00:03:59,167
+In den Wicklungen entsteht ein Magnetfeld, das mit dem Magnetfeld des Stators zusammenwirkt.
+
+59
+00:03:59,367 --> 00:04:02,739
+Die dabei entstehenden elektromagnetischen Kräfte erzeugen
+
+60
+00:04:02,739 --> 00:04:06,310
+ein Drehmoment und versetzen den Rotor in Bewegung.
+
+61
+00:04:06,510 --> 00:04:12,424
+Während der Drehung schaltet der Kommutator die Bestromung der Wicklungen kontinuierlich um.
+
+62
+00:04:12,624 --> 00:04:17,624
+Auf diese Weise wird elektrische Energie in mechanische Energie umgewandelt.
+
+63
+00:04:18,870 --> 00:04:22,013
+Auch Elektromotoren werden in technischen Schaltplänen
+
+64
+00:04:22,013 --> 00:04:25,299
+durch entsprechende Schaltzeichen dargestellt.
+
+65
+00:04:25,499 --> 00:04:31,584
+Eine vereinfachte Darstellung eines Elektromotors besteht aus einem Kreis mit dem Buchstaben M.
+
+66
+00:04:31,784 --> 00:04:35,211
+Eine zusätzliche Kennzeichnung kann darüber informieren,
+
+67
+00:04:35,261 --> 00:04:41,290
+dass es sich um einen Gleichstrommotor handelt und mit welcher Spannung dieser betrieben wird.
+
+68
+00:04:41,490 --> 00:04:46,174
+In unserem Beispiel beträgt die Versorgungsspannung zwölf Volt Gleichspannung,
+
+69
+00:04:46,224 --> 00:04:49,681
+international auch als zwölf Volt D C bezeichnet.
+
+70
+00:04:51,030 --> 00:04:57,001
+Eine Besonderheit leistungsstarker Zwölf-Volt-Gleichstrommotoren ist ihre hohe Stromaufnahme.
+
+71
+00:04:57,201 --> 00:05:02,144
+Die elektrische Aufnahmeleistung lässt sich mit folgender Formel berechnen:
+
+72
+00:05:02,344 --> 00:05:04,123
+P gleich U mal I.
+
+73
+00:05:04,173 --> 00:05:07,314
+Dabei steht P für die elektrische Leistung in Watt,
+
+74
+00:05:07,364 --> 00:05:11,621
+U für die Spannung in Volt und I für die Stromstärke in Ampere.
+
+75
+00:05:11,821 --> 00:05:16,527
+Um die Stromaufnahme zu berechnen, können wir die Formel umstellen:
+
+76
+00:05:16,727 --> 00:05:18,927
+I gleich P geteilt durch U.
+
+77
+00:05:19,127 --> 00:05:22,670
+Nehmen wir als Beispiel eine elektrische Aufnahmeleistung von
+
+78
+00:05:22,670 --> 00:05:26,870
+zweitausend Watt bei einer Versorgungsspannung von zwölf Volt.
+
+79
+00:05:27,070 --> 00:05:30,641
+I gleich zweitausend Watt geteilt durch zwölf Volt.
+
+80
+00:05:30,841 --> 00:05:34,984
+I ist ungefähr einhundertsechsundsechzig Komma sieben Ampere.
+
+81
+00:05:35,184 --> 00:05:41,270
+Der Motor würde bei diesem Betriebspunkt also rund einhundertsiebenundsechzig Ampere aufnehmen.
+
+82
+00:05:41,470 --> 00:05:44,784
+Da bei einem Elektromotor unter anderem durch elektrische
+
+83
+00:05:44,784 --> 00:05:47,869
+Widerstände und Reibung Energieverluste entstehen,
+
+84
+00:05:47,919 --> 00:05:53,776
+ist die abgegebene mechanische Leistung geringer als die aufgenommene elektrische Leistung.
+
+85
+00:05:53,976 --> 00:05:57,631
+Um eine mechanische Leistung von zwei Kilowatt zu erreichen,
+
+86
+00:05:57,681 --> 00:06:02,053
+wäre deshalb eine entsprechend höhere Stromaufnahme erforderlich.
+
+87
+00:06:03,100 --> 00:06:05,786
+Unser Zwölf-Volt-Gleichstrommotor besitzt eine
+
+88
+00:06:05,786 --> 00:06:09,643
+Leerlaufdrehzahl von dreitausend Umdrehungen pro Minute.
+
+89
+00:06:09,843 --> 00:06:15,643
+Die Leerlaufdrehzahl bezeichnet die Drehzahl des Motors ohne äußere mechanische Belastung.
+
+90
+00:06:15,843 --> 00:06:21,863
+Sobald der Motor eine Zahnradpumpe antreibt, muss er ein bestimmtes Drehmoment aufbringen.
+
+91
+00:06:22,063 --> 00:06:24,576
+Steigt der hydraulische Druck im System,
+
+92
+00:06:24,626 --> 00:06:28,540
+benötigt die Zahnradpumpe ein höheres Antriebsdrehmoment.
+
+93
+00:06:28,740 --> 00:06:31,196
+Der Elektromotor wird stärker belastet,
+
+94
+00:06:31,246 --> 00:06:35,731
+seine Stromaufnahme steigt und seine Drehzahl sinkt typischerweise.
+
+95
+00:06:35,931 --> 00:06:40,387
+Da der Volumenstrom der Zahnradpumpe unmittelbar von der Drehzahl abhängt,
+
+96
+00:06:40,437 --> 00:06:44,066
+verringert sich dadurch auch die geförderte Ölmenge.
+
+97
+00:06:44,266 --> 00:06:49,780
+Dieser Zusammenhang ist besonders wichtig bei der Auslegung eines Hydraulikaggregats.
+
+98
+00:06:50,830 --> 00:06:55,343
+Während des Betriebs entstehen innerhalb des Elektromotors Energieverluste,
+
+99
+00:06:55,393 --> 00:06:59,021
+die größtenteils in Form von Wärme abgegeben werden.
+
+100
+00:06:59,221 --> 00:07:02,193
+Insbesondere bei hohen Stromstärken können sich die
+
+101
+00:07:02,193 --> 00:07:05,821
+Wicklungen und weitere Motorbauteile stark erwärmen.
+
+102
+00:07:06,021 --> 00:07:09,679
+Viele Gleichstrommotoren für hydraulische Kompaktaggregate sind
+
+103
+00:07:09,679 --> 00:07:13,764
+deshalb nicht für einen unbegrenzten Dauerbetrieb ausgelegt.
+
+104
+00:07:13,964 --> 00:07:17,279
+Stattdessen werden sie beispielsweise für Kurzzeitbetrieb
+
+105
+00:07:17,279 --> 00:07:20,507
+oder periodischen Aussetzbetrieb konstruiert.
+
+106
+00:07:20,707 --> 00:07:25,050
+Bei der Auswahl und Verwendung eines Motors müssen daher die vom Hersteller
+
+107
+00:07:25,050 --> 00:07:30,221
+vorgegebene Betriebsart und die zulässige Einschaltdauer berücksichtigt werden.
+
+108
+00:07:30,421 --> 00:07:33,279
+Eine Überschreitung dieser Vorgaben kann zu einer
+
+109
+00:07:33,279 --> 00:07:37,307
+Überhitzung und dauerhaften Beschädigung des Motors führen.
+
+110
+00:07:38,360 --> 00:07:42,930
+Obwohl der Motor lediglich mit einer Spannung von zwölf Volt betrieben wird,
+
+111
+00:07:42,980 --> 00:07:47,009
+dürfen die elektrischen Gefahren nicht unterschätzt werden.
+
+112
+00:07:47,209 --> 00:07:50,979
+Aufgrund der hohen möglichen Stromstärken können Kurzschlüsse,
+
+113
+00:07:51,029 --> 00:07:56,513
+ungeeignete Leitungen oder mangelhafte elektrische Verbindungen zu starker Wärmeentwicklung,
+
+114
+00:07:56,563 --> 00:07:59,106
+Verbrennungen und Bränden führen.
+
+115
+00:07:59,306 --> 00:08:01,647
+Deshalb müssen elektrische Leitungen,
+
+116
+00:08:01,697 --> 00:08:06,983
+Schaltgeräte und Absicherungen für die zu erwartenden Belastungen ausgelegt sein.
+
+117
+00:08:07,183 --> 00:08:11,754
+Vor Arbeiten am Hydraulikaggregat muss die elektrische Energieversorgung sicher
+
+118
+00:08:11,754 --> 00:08:16,697
+getrennt und das Hydrauliksystem in einen sicheren Zustand versetzt werden.
+
+119
+00:08:18,350 --> 00:08:21,721
+Der Elektromotor und die Zahnradpumpe bilden gemeinsam die
+
+120
+00:08:21,721 --> 00:08:26,036
+Antriebseinheit eines elektrisch betriebenen Hydraulikaggregats.
+
+121
+00:08:26,236 --> 00:08:30,450
+Der Motor wandelt elektrische Energie in mechanische Energie um.
+
+122
+00:08:30,500 --> 00:08:36,357
+Die Zahnradpumpe wandelt diese mechanische Energie anschließend in hydraulische Energie um.
+
+123
+00:08:36,557 --> 00:08:40,727
+Die Drehzahl des Motors beeinflusst dabei den Volumenstrom der Pumpe,
+
+124
+00:08:40,777 --> 00:08:44,663
+während der hydraulische Druck das erforderliche Antriebsdrehmoment
+
+125
+00:08:44,663 --> 00:08:48,291
+und damit auch die Belastung des Motors beeinflusst.
+
+126
+00:08:49,640 --> 00:08:52,726
+Der Gleichstrommotor erzeugt durch das Zusammenwirken
+
+127
+00:08:52,726 --> 00:08:55,954
+elektromagnetischer Felder eine Drehbewegung.
+
+128
+00:08:56,154 --> 00:08:59,697
+Kohlebürsten und Kommutator stellen dabei die Stromversorgung
+
+129
+00:08:59,697 --> 00:09:03,954
+und die kontinuierliche Umschaltung der Rotorwicklungen sicher.
+
+130
+00:09:04,154 --> 00:09:05,867
+Die tatsächliche Drehzahl,
+
+131
+00:09:05,917 --> 00:09:11,431
+Stromaufnahme und Wärmeentwicklung hängen maßgeblich von der Belastung des Motors ab.
+
+132
+00:09:11,631 --> 00:09:15,460
+In Verbindung mit der Zahnradpumpe bildet der Gleichstrommotor die
+
+133
+00:09:15,460 --> 00:09:19,831
+Grundlage für den Betrieb unserer hydraulischen Kompaktaggregate.

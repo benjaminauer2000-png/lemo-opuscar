@@ -1,0 +1,22 @@
+Der 12-V-Gleichstrommotor — internal training film. Credits and licences
+
+Product and geometry
+  Schematic model built in code from the script and the AUER Hydraulics catalogue (MDC1220 power unit); no CAD.
+  Technical data: see FACTS.md. AUER logo: supplied by the customer.
+
+Fonts (SIL Open Font License 1.1; licence texts in fonts/)
+  Inter (The Inter Project Authors), via @fontsource/inter 5.1.0
+  JetBrains Mono (The JetBrains Mono Project Authors), via @fontsource/jetbrains-mono 5.1.0
+
+Lighting
+  HDRI "photo_studio_loft_hall" — Poly Haven (polyhaven.com), CC0 1.0
+
+Music samples (CC0 1.0)
+  Versilian Community Sample Library (VCSL), Versilian Studios: marimba, vibraphone, bowed vibraphone, glockenspiel, hi-hat
+  VS Chamber Orchestra: Community Edition (VSCO 2 CE), Versilian Studios: bass drum, claves
+  Karoryfer Samples (sfzinstruments): jazz double bass "Sneakybass"
+
+Software
+  three.js r170 (MIT); FFmpeg 7 static build (GPL) for mastering.
+
+Score and sound design: original, synthesised and sampled in code for this film.
